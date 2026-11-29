@@ -1,5 +1,5 @@
 ---
-name: overhaul
+name: nh-overhaul
 description: "Prepare a large change in three stages, each one HTML page the user acts on: a verified report from parallel analyses, a deck of decision cards that ends in a prompt, and a plan of work packages for approval. Read-only. Use when the user asks for an overhaul, a concept for a large change, the groundwork for a large refactor or a vague large issue, or for the deck or the plan of an overhaul already begun."
 ---
 
