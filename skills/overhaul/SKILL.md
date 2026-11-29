@@ -1,69 +1,61 @@
 ---
 name: overhaul
-description: "Prepare an overhaul as a verified report: parallel analyses of one product, area or module, a fact check against the code, then one HTML page with what must stay, weaknesses, concepts and a staged plan. Read-only. Use when the user asks for an overhaul, a concept for a large change, or the groundwork for a large refactor or a vague large issue."
+description: "Prepare a large change in three stages, each one HTML page the user acts on: a verified report from parallel analyses, a deck of decision cards that ends in a prompt, and a plan of work packages for approval. Read-only. Use when the user asks for an overhaul, a concept for a large change, the groundwork for a large refactor or a vague large issue, or for the deck or the plan of an overhaul already begun."
 ---
 
 # Overhaul
 
-An overhaul studies one **target** through several **lenses** and ends in a report a person can order work from: "do stages 1 and 2, skip 3". The report is the only product.
+An overhaul prepares a large change to one **target**. It runs in three stages. Each ends in one page and a stop: the user reads, answers, and orders the next stage or the build.
+
+| Stage | The page | What the user does with it | Read |
+| --- | --- | --- | --- |
+| 1 Report | What is there, what is wrong, what could be, as numbered stages | Reads it, then orders the deck, or orders stages to be built straight away | [`REPORT.md`](REPORT.md) |
+| 2 Deck | Every decision the report leaves open, as one card each, with a recommendation wherever the answer is not the owner's alone | Answers card by card and sends back the prompt the page writes | [`DECK.md`](DECK.md) |
+| 3 Plan | Work packages for the phases to be built next, with every decision placed | Approves | [`PLAN.md`](PLAN.md) |
+
+A new overhaul enters at stage 1. A later stage starts from the earlier stage's page, which carries its data. Read the file of the stage you are in, and follow that stage to its stop.
 
 ## Read-only
 
-Read, build, test and measure. Tracked files, history, running services, deployments, data and the user's machine stay as they were. Builds and tests may fill the folders the repository ignores, such as dependencies and build output. An experiment that needs code lives in a temporary directory outside the repository and is removed afterwards.
+Read, build, test and measure. Tracked files, history, running services, deployments, data and the user's machine stay as they were. Beside that:
 
-## 1. Fix the target
+- builds and tests may fill the folders the repository ignores, such as dependencies and build output,
+- a test may start a disposable service and stops it afterwards,
+- a tool the work needs, such as a headless browser, is installed into a temporary directory,
+- an experiment that needs code lives in a temporary directory outside the repository and is removed afterwards,
+- the pages are saved as `PAGE.md` says.
 
-From the conversation and the repository (its agent instructions, README, decision records, open issues on the target), write three lines:
+## Sizes
 
-- **Target**: the product, area or module under study.
-- **Kind**: an overhaul of what exists, a concept for something new, or a refactor.
-- **Decision**: what the user will decide with the report in hand.
+Effort is S (up to a day of one developer's work), M (up to a week) or L (more), in all three stages.
 
-Ask only when the target itself is unclear, and then one question. Done when the three lines stand.
+## Agents
 
-## 2. Establish the baseline
+Each stage hands parts of its work to agents. Start the agents of one step all at once, each with a fresh context. Where the harness has no subagents, take the parts one after another, each from its brief alone. Every brief carries:
 
-Install what the repository documents, then run its documented build and tests. Record each command with its result and duration, the commit, and the plain counts that size the target (files, lines, tests). A documented command that fails or runs nothing is the report's first finding.
+1. the target, the kind of change and the decision the overhaul serves, as stage 1 fixed them,
+2. the commit the work is pinned to,
+3. the Read-only and Sizes sections above, verbatim,
+4. this agent's part, with every wish of the user it holds, word for word, and the other agents' parts,
+5. stage 1's baseline and where the repository's recorded decisions stand,
+6. the absolute path of the file that says what to return.
 
-Done when every documented check has run, or stands recorded with the error that stopped it or the Read-only reason it was left alone.
+What the user said about agents, such as which model, how much effort or how many, binds every brief. Before a step starts its agents, tell the user their number, since the number is the cost.
 
-## 3. Choose the lenses
+## Checking
 
-A lens is one angle with one question, held by one agent. Choose five to seven, fewer only when the user asks for a smaller run. Three are fixed:
+What a stage has drafted is tested by fresh agents who wrote none of it. A **checker** is briefed as above, and what it returns is set here. It gets the draft's items (the claims of a report, the cards of a deck, the packages of a plan), each with the place in the code or the outside source it rests on, and without the reasoning behind it. An absence names where it was looked for. The checker tests every item against the code at the pinned commit, by running it, or at the source that owns an outside fact, and answers per item: **confirmed**, **wrong** with the correction, or **not checkable**, naming what the test would have needed.
 
-- **Inventory**: what the target does today, with locations, including what its documentation omits. For a concept for something new: what exists that the new thing builds on, touches or replaces.
-- **Review**: an independent read for defects in robustness, security and correctness.
-- **Outward**: how comparable products and prior art solve this, and what the official documentation of the platform in use says.
+One checker takes about 70 items. A larger draft is split among several.
 
-Choose the rest from what the decision needs: interface and wording, first run and setup, performance, structure of the code, data model, operations, accessibility, cost, or a larger alternative such as a rewrite or another platform.
+Apply the corrections and drop what rested on a wrong item. Test for yourself every correction that changes a heading, a figure in the head, a recommendation or a stage. A stage that has a validator runs it again afterwards. The not checkable items go into the page's section on what is not verified.
 
-Done when every lens has a question no other lens answers, and together they cover the decision. Tell the user the three lines, the lenses and the number of agents, since the number is the cost, then go on.
+Done when every item has a verdict, and every not checkable one names what was missing. Keep two numbers for the hand-over: how many items were corrected, and how many of the corrections you tested yourself.
 
-## 4. Run the lenses
+## Pages
 
-Start one agent per lens, all at once, each with a fresh context. Where the harness has no subagents, take the lenses one after another, each from its brief alone. The brief carries:
+[`PAGE.md`](PAGE.md) binds every stage's page: how it is built, what data it carries, how it is checked by rendering, where it is saved and what the hand-over says.
 
-1. the three lines and the baseline,
-2. all lenses with their questions, and which one is this agent's,
-3. the Read-only section above, verbatim,
-4. the absolute path of [`LENS.md`](LENS.md), which the agent reads for what to return.
+## After the stop
 
-Done when every lens has returned every part `LENS.md` sets, and its *Covered* list reaches every part of the target its question touches. Ask a lens again when its list has holes, or a finding lacks its location or its consequence.
-
-## 5. Check the claims
-
-A **claim** is any statement of fact that the report will carry: a number, a behaviour, a location, an absence, a fact from outside. List every claim from the lenses, each with its location or source and without the reasoning behind it.
-
-Hand the list to one fresh agent, the checker, with the three lines, the commit and the Read-only section. It tests each claim, against the code, by running it, or at the source that owns an outside fact, and answers per claim: **confirmed**, **wrong** with the correction, or **not checkable**, naming what the test would have needed (a device, an account, access, a step Read-only rules out).
-
-Correct the wrong ones, and drop what rested on them. Done when every claim from the lenses has a verdict.
-
-## 6. Write the report
-
-Read [`REPORT.md`](REPORT.md) and write the page yourself: weighing the lenses against each other, the concepts and the order of the stages are the lead's work.
-
-Done when every section `REPORT.md` requires is filled from the lenses and the checker, every stage can be ordered by its number, and the page has been opened, or read through where no browser is at hand, against REPORT.md's list for the page.
-
-## 7. Hand over
-
-Save the page as `overhaul-<target>-<date>.html` where the user says, otherwise in the user's Downloads folder, or untracked in the working directory where the harness may write nowhere else. Reply with its absolute path, the thesis, the stages as a numbered list and what is not verified. Then stop: building starts on the user's order.
+Building starts on the user's order and is not part of this skill. Whoever builds names the stage or package and the cards in each pull request, tests each finding against the code as it is then, and holds the build to what the report says must stay.
