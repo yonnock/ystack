@@ -35,6 +35,16 @@ with `npx skills add yonnock/ystack --list`. Update later with
 | `creating-team-skills` | Turns a non-obvious solution into a reusable skill for the team |
 | `fix-docker-dependencies` | Fixes "Module not found" errors from stale Docker dependency layers |
 
+### Agent teams
+
+These need [T3 Code](https://github.com/pingdotgg/t3code). `orchestrator` also uses
+`full-send`, `full-stop` and `implement`, which `install.sh` installs.
+
+| Skill | What it does |
+| --- | --- |
+| `swarm` | Splits one task over several parallel agents, checks their results and writes one report |
+| `orchestrator` | Turns a thread into the lead of a thread group: it splits, routes and reports while other threads do the work |
+
 ### Frontend
 
 | Skill | What it does |
