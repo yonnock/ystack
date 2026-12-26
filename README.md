@@ -34,6 +34,9 @@ with `npx skills add yonnock/ystack --list`. Update later with
 | `stacked-pr` | Builds, updates and merges stacked pull requests with GitHub's stack API |
 | `creating-team-skills` | Turns a non-obvious solution into a reusable skill for the team |
 | `fix-docker-dependencies` | Fixes "Module not found" errors from stale Docker dependency layers |
+| `gitguardian` | Checks GitGuardian results on a pull request and investigates secret alerts |
+| `pr-screenshots` | Uploads screenshots to a GitHub pull request or issue as native attachments (in German) |
+| `resource-efficiency` | Keeps code and agent commands light on CPU, memory, disk, network and tokens |
 
 ### Agent teams
 
@@ -60,6 +63,12 @@ These need [T3 Code](https://github.com/pingdotgg/t3code). `orchestrator` also u
 | --- | --- |
 | `orwell-writing-rules` | Applies Orwell's rules to prose, docs, comments and commit messages |
 
+### Productivity
+
+| Skill | What it does |
+| --- | --- |
+| `inbox-zero` | Triages every email inbox down to the open threads, filing the rest where your own folders show it belongs |
+
 ### macOS
 
 These read local app data and need macOS.
@@ -71,6 +80,7 @@ These read local app data and need macOS.
 | `whatsapp-search` | Searches the local WhatsApp message history |
 | `audio-transcriber` | Transcribes audio files and voice notes locally with Whisper |
 | `clipboard-copy` | Copies text to the system clipboard |
+| `disk-cleanup` | Frees disk space by trimming the Go build cache and the npm cache |
 
 ## The rest of my stack
 
@@ -92,9 +102,18 @@ curl -fsSL https://raw.githubusercontent.com/yonnock/ystack/main/install.sh | ba
 | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | `security-audit` |
 | [latent-spaces/brag](https://github.com/latent-spaces/brag) | `brag`, `brag-slim` |
 | [caldoai/skills](https://github.com/caldoai/skills) | `untangle-codebase` |
+| [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | `agent-browser` |
+| [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | `vercel-react-best-practices`, `web-design-guidelines` |
+| [upstash/context7](https://github.com/upstash/context7) | `find-docs` |
+| [blader/humanizer](https://github.com/blader/humanizer) | `humanizer` |
+| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `ponytail` |
+| [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | `i-have-adhd` |
 
-Third-party skills are installed from their own repositories at their current
-version. Review them before use. `./install.sh --own-only` skips them.
+Run the same command again to bring everything up to date. Third-party skills are
+installed from their own repositories at their current version. Review them before
+use. `./install.sh --own-only` skips them. `ponytail` and `i-have-adhd` change how
+an agent works and answers in general; remove them with `npx skills remove` if you
+do not want that.
 
 ## Development
 
