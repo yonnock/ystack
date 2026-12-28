@@ -83,22 +83,15 @@ nodes whose `getBoundingClientRect().right` exceeds the viewport width.
   overflow root cause the probe finds: below the breakpoint the implicit auto
   column grows to max-content and `truncate` stops working.
 
-## Delivery: post the sweep as a PR comment via gh
+## Delivery: put the sweep in the PR body
 
 Read the worst-viewport (`se`) shots yourself and fix what they show. Then
-publish the sweep on the PR as native attachments; local file paths alone are
-not a delivery.
+publish the sweep as native attachments under `## Screenshots` in the PR body,
+as the `pr-screenshots` skill describes; local file paths alone are not a delivery.
 
-```bash
-# comment.md references every shot by its local path: ![iPhone SE – Overview](<shots>/home-se.png)
-gh pr comment <NR> --body-file comment.md $(printf -- '--attach %s ' <shots>/*.png)
-```
-
-Structure the comment: before/after pairs first (if any), then one collapsed
-`<details>` block per viewport with all views. Short caption above every image.
-
-**Re-running the sweep? Update, don't stack comments**: rerun the same command
-with `--edit-last`.
+Before/after pairs come first (if any), then one collapsed `<details>` block per
+viewport with all views. Short caption above every image. Re-running the sweep
+replaces the outdated images in place.
 
 For before/after pairs of a specific change use the `ui-before-after` skill —
 this skill is the breadth sweep, that one is the depth comparison.

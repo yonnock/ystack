@@ -125,11 +125,9 @@ substitute your framework's dev command and cache directory.
    state as a separate source check. Then close the dedicated browser session
    and stop task-owned services no longer needed. Preserve pre-existing
    services, databases, volumes and caches; record anything left running.
-6. **Deliver** the inspected pairs with the ref/restart/rendered evidence, posted
-   on the PR as native attachments:
-   ```bash
-   gh pr comment <NR> --body-file comment.md $(printf -- '--attach %s ' shots/pair-*.png)
-   ```
+6. **Deliver** the inspected pairs with the ref/restart/rendered evidence under
+   `## Screenshots` in the PR body, uploaded as the `pr-screenshots` skill
+   describes.
 
 ## Interaction notes
 
