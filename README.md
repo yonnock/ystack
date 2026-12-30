@@ -31,7 +31,7 @@ with `npx skills add yonnock/ystack --list`. Update later with
 | `pr-merge-prompt` | Turns a list of pull requests into a prompt for a sequential review and merge loop |
 | `hill-climb-prompt-maker` | Writes optimization-loop prompts with baselines, verifiers and stopping rules |
 | `nh-overhaul` | Prepares a large change in three stages, each one HTML page: a verified report from parallel analyses, a deck of decision cards, and a plan of work packages for approval |
-| `stacked-pr` | Builds, updates and merges stacked pull requests with GitHub's stack API |
+| `stacked-pr-generic` | Builds, updates and merges stacked pull requests with GitHub's stack API |
 | `creating-team-skills` | Turns a non-obvious solution into a reusable skill for the team |
 | `fix-docker-dependencies` | Fixes "Module not found" errors from stale Docker dependency layers |
 | `gitguardian` | Checks GitGuardian results on a pull request and investigates secret alerts |
@@ -53,7 +53,7 @@ These need [T3 Code](https://github.com/pingdotgg/t3code). `orchestrator` also u
 | Skill | What it does |
 | --- | --- |
 | `responsive-screenshots` | Screenshots every view at six device sizes and reports horizontal overflow |
-| `ui-before-after` | Captures verified before/after screenshot pairs of a UI change |
+| `ui-before-after-generic` | Captures verified before/after screenshot pairs of a UI change |
 | `optimizing-form-accessibility` | Improves keyboard navigation and focus handling in forms |
 | `canvas-animation` | Builds interactive canvas animations for React and Next.js sites |
 

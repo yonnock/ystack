@@ -93,5 +93,5 @@ Before/after pairs come first (if any), then one collapsed `<details>` block per
 viewport with all views. Short caption above every image. Re-running the sweep
 replaces the outdated images in place.
 
-For before/after pairs of a specific change use the `ui-before-after` skill —
+For before/after pairs of a specific change use the `ui-before-after-generic` skill —
 this skill is the breadth sweep, that one is the depth comparison.
