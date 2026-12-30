@@ -1,5 +1,5 @@
 ---
-name: ui-before-after
+name: ui-before-after-generic
 description: Use when a UI change needs before/after screenshot pairs for a PR or review. Triggers on "vorher/nachher", "before/after screenshots", visual comparison of a frontend refactor, or verifying that a migration did not change the look.
 ---
 

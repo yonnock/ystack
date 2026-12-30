@@ -1,5 +1,5 @@
 ---
-name: stacked-pr
+name: stacked-pr-generic
 description: Use when a change builds on an open, unmerged PR, or when work is split into PRs that must merge in order. Triggers on stacked PRs, basing a branch or PR on another branch instead of the default branch, GitHub's stack object, or pre-push checks failing on a branch whose base is not the default branch.
 ---
 
