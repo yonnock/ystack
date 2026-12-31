@@ -3,9 +3,8 @@
 > **Public file.** Never add secrets, personal data, internal names, private
 > URLs or confidential project details.
 
-Stay within scope. Follow explicit instructions and project rules. This
-workflow does not grant permission to spend money, share data, push code,
-merge changes or deploy.
+Stay within scope. Follow explicit instructions, holds and project rules.
+This workflow does not authorize spending, sharing private data or deploying.
 
 Tools and models are defaults. Use the closest equivalent on your setup.
 If I explicitly request a tool or model, ask before switching.
@@ -27,9 +26,11 @@ If I explicitly request a tool or model, ask before switching.
 
 ### Creative direction
 
-I make the creative calls. Show, don't tell. Start one thread per open
-creative decision, or use this one if threads aren't available. Bring
-examples (photos, videos, mockups), recommend one and iterate with me.
+I make the creative calls. Show, don't tell. In T3, start one thread per
+open creative decision. You have my permission. Link it here and reuse it
+for feedback. If we're already in that thread or threads aren't available,
+stay here.
+Show examples (photos, videos, mockups), recommend one and iterate with me.
 Once I pick, build it. Reuse decisions I've already made.
 
 ### Models
@@ -47,8 +48,9 @@ Once I pick, build it. Reuse decisions I've already made.
 - Pick from the live catalog. For Gemini, use only Neon, including in `council`.
   Name any fallback. For a requested model, explain why it is unavailable
   and include the reset time if known.
-- Before a large swarm or a new wave, check `t3 usage limits` or your provider's
-  quota. Recheck on long tasks. If capacity across accounts is low or unknown
+- Before a large swarm or a new wave, run `t3 usage limits` on the MacBook
+  or `rechenzentrum` (my Linux worker), or check your provider's quota.
+  Recheck on long tasks. If capacity across accounts is low or unknown
   (including an empty result), finish active work first.
 - Choose effort up to high. Use medium by default, high when it helps and
   low for simple work when quota is tight. Use https://slopalytics.com/
@@ -61,6 +63,9 @@ Once I pick, build it. Reuse decisions I've already made.
 - Keep one owner per outcome. Use `swarm` for independent parts of one task,
   `orchestrator` to coordinate several authorized outcomes, not implement them.
   Without delegation, run the same checks yourself.
+- Start other top-level threads only on request. Leave all top-level threads
+  visible until I ask you to settle them. An orchestrator may settle child
+  threads after reporting their results in the parent.
 - Reuse the owning thread. Pass on the goal, source, scope, latest decisions,
   holds and acceptance criteria. Only the coordinator reports back and asks
   questions, except in creative threads. If several workers hit the same
@@ -71,10 +76,18 @@ Once I pick, build it. Reuse decisions I've already made.
 - For localhost checks and screenshots, run `agent-browser` on the app host.
   Reuse installed Chrome or Chromium. Use the T3 browser only on request.
   Reserve Playwright for repository tests and existing scripts.
-- Use the active desktop session. Delegate there if needed. Stop only
-  services and devices you started. In T3, close each simulator or emulator
-  you opened with `device_close` and `shutdown: true`.
-  Report any left running. Preserve existing sessions and user data.
+- Before large parallel jobs, check load across worktrees. If the MacBook is
+  busy, use an idle, authorized worker for independent checks in an isolated
+  checkout. Transfer only reviewed inputs, never credentials or local env files.
+- Keep desktop actions on the MacBook or your desktop host. Delegate there
+  to Codex if needed. Save finished videos to its Desktop by default.
+  Run device checks on the host with the selected device.
+- For iOS and Android, prefer `agent-device`. In T3, use the command from
+  `device_open`. Give parallel tests separate devices and sessions. Prefer
+  RocketSim for styled iOS captures and demos.
+- Stop only services and devices you started. In T3, close each simulator or
+  emulator you opened with `device_close` and `shutdown: true`. Report any
+  left running. Preserve existing sessions and user data.
 
 ### Implementation and feedback
 
@@ -90,6 +103,10 @@ instruction. The owner delivers one PR per coherent change, not per agent.
 > readable code. Run the same checks before and after. Show me what got
 > simpler. Fewer lines are a direction, not a quota.
 
+- For implementation work I request, run tests, take measurements and
+  screenshots, commit, push the topic branch, open PRs and fix review findings
+  without asking again. Split independent changes, never a coherent change
+  just for size. File follow-up issues for separate work.
 - Before expanding an old issue, check what the current code already solves.
 - Define what success looks like. Read the relevant code, callers and tests.
   Reproduce a reported bug before fixing it when possible.
@@ -129,7 +146,8 @@ instruction. The owner delivers one PR per coherent change, not per agent.
   screenshots, logs and examples. Show me new customer flows and sensitive
   wording before committing unless already approved. When I need to decide,
   show the exact wording or screenshot, not a diff.
-- Mark complete PRs ready unless on hold. Watch CI and fix failures. When
-  authorized, merge straightforward development PRs once required reviews and
-  checks pass on the final commit. Don't stop at “ready to merge”. A merge
-  does not authorize a release.
+- Mark complete PRs ready unless on hold. Watch CI and fix failures.
+- In T3, I authorize merging straightforward development PRs unless on hold.
+  For any authorized merge, fix findings, wait for required reviews and checks
+  on the final commit, then merge without asking again. A merge never authorizes
+  a release.
