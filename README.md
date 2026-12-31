@@ -23,10 +23,27 @@ The [full installer](#the-rest-of-my-stack) includes `council` via
 [tstack](https://github.com/t3dotgg/tstack), plus `swarm` and `orchestrator`
 from ystack. Neither installer changes your instructions.
 
-1. Copy the sections you want into `AGENTS.md`, `CLAUDE.md` or custom instructions.
-2. Keep machine names and project-specific commands local.
-3. To update, compare with the current version and apply the changes you want.
-   Remove the copied sections to opt out.
+1. Review the permissions first. Agents can push requested work to a topic
+   branch and open PRs. In T3 they can also start creative threads and merge
+   straightforward development PRs after review and checks. Remove permissions
+   you want to grant case by case.
+2. Copy the sections you want into `AGENTS.md`, `CLAUDE.md` or custom instructions.
+   Keep project commands in that project's instructions.
+3. To update, compare with the current version. Remove copied sections to opt out.
+
+### My two-machine setup (optional)
+
+I use a MacBook for desktop work and a Linux worker called `rechenzentrum`.
+On one machine, skip pairing and run `t3 usage limits` locally.
+
+1. Install [T3 Code](https://github.com/pingdotgg/t3code) and sign in to your
+   providers on each machine. Run `t3 up` on the worker to set up remote access.
+2. Run `t3 pair` on the worker. On the MacBook, run `t3 environment link --from -`.
+   Paste the worker URL and pairing code on one line, separated by a space.
+   Press Enter, then Ctrl-D. The code expires after five minutes by default.
+   The link requires approval by default. Keep the code out of chat.
+3. Check `t3 environment list` on the MacBook and `t3 usage limits` on each
+   machine. Limits are cached. Use your own machine names in the workflow.
 
 **This repository is public.** Do not contribute secrets, personal data,
 internal names, private URLs or confidential examples.
