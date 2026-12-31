@@ -57,8 +57,9 @@ $full-send $implement <issue link, or the task if there is no issue>
 <One or two sentences: the outcome, and context that is in no issue.>
 <Only if true: parallel threads and the files they own; what is not allowed.>
 The user allows you to merge. Before that, get a review at high effort from a
-fresh agent of another provider. Fix real findings and have the new head reviewed
-again until none are open.
+fresh agent, of another provider if one has quota. Fix real findings, then have
+only the fixes reviewed once more. If a serious finding stays open, do not merge;
+report it.
 Fix related problems you find in the same PR. Do not open follow-up issues.
 Report to <link of this thread> with t3_thread_send when you are done, blocked,
 or need a decision: result, PR URL, head SHA, CI and review result, open points.
@@ -109,9 +110,8 @@ returned id to its prompt, and delete it when you settle the last worker.
 
 ## Decisions
 
-- Decide reversible technical questions yourself or ask one delegate. For a hard
-  one, ask three models from different providers for a verdict. Tell the user
-  what was decided.
+- Decide reversible technical questions yourself or ask one delegate, also for
+  a hard one. Tell the user what was decided.
 - Ask the user only about product behaviour no source answers, notable cost,
   production changes and deleting data. Other workers keep running meanwhile.
 - Make each question stand alone: plain words, options, your recommendation.
@@ -119,10 +119,10 @@ returned id to its prompt, and delete it when you settle the last worker.
 
 ## Merge and settle
 
-1. Workers merge their own PR when CI is green and the review has no open
-   findings, both for the reported head. When a report says done, confirm the PR
-   state with one command: merged, or ready if held. Ask the worker for what is
-   missing.
+1. Workers merge their own PR when CI is green for the reported head and no
+   serious review finding is open. Fixes after round two need no new review. When
+   a report says done, confirm the PR state with one command: merged, or ready if
+   held. Ask the worker for what is missing.
 2. Hold a merge only if the user truly must look: it would irreversibly change
    or delete production data, it depends on an open product decision, or the user
    asked to see it. UI changes are merged and shown with screenshots. Required
