@@ -51,6 +51,9 @@ share data, push code, merge changes or deploy.
 - Run the project's checks. If resources are limited, run fast checks first.
   Defer a check to CI only when project rules allow
   it and CI covers the same behavior. Report what is still unverified.
+- For frontend changes, use your judgment. Favor `motion-qa` on the highest-risk
+  interaction when a screenshot could miss a problem, such as a layout jump,
+  delayed feedback or a second tap mid-transition. Skip it for static edits.
 - For performance work, measure the bottleneck first. Compare before and after
   under the same conditions. Report the numbers and the effect on users.
 
