@@ -1,5 +1,5 @@
 ---
-name: theo-prompt-maker
+name: theo-write-hunt-prompt
 description: Turn a goal or complaint into a copyable Theo-style T3 hunt prompt with a bold bet and two escalating challenges. Use to write a prompt, not to run a hunt or design a benchmark loop.
 ---
 
