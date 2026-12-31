@@ -50,10 +50,11 @@ Stay in this thread. If a topic needs its own, ask first.
 - Pick from the live catalog. For Gemini, use only Neon, including in `council`.
   Name any fallback. For a requested model, explain why it is unavailable
   and include the reset time if known.
-- Before a large swarm or a new wave, run `t3 usage limits` on the MacBook
+- Before any delegate or review, check the provider's quota. If it is empty or
+  not listed, pick another model. Run `t3 usage limits` on the MacBook
   or `rechenzentrum` (my Linux worker), or check your provider's quota.
-  Recheck on long tasks. If capacity across accounts is low or unknown
-  (including an empty result), finish active work first.
+  Recheck on long tasks. Before a large swarm or a new wave, finish active work
+  first if capacity across accounts is low or unknown.
 - Choose effort up to high. Use medium by default, high when it helps and
   low for simple work when quota is tight. Use https://slopalytics.com/
   when useful to compare quality, cost and time.
