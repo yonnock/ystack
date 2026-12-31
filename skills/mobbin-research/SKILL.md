@@ -9,7 +9,9 @@ Read the brief, existing UI and design system. What must someone notice, do or r
 
 ## Search by intent, never by identity
 
-Never use app, company or brand names as queries, filters or starting examples. Strip names and private details from any language. Translate the underlying job into short English searches, one concept at a time. Keep constraints that affect the interaction.
+Never use app, company or brand names as queries, filters or starting examples. For brand-led briefs, extract the requested qualities from the brief or supplied material and keep them as constraints. If a named-source-only restriction rules out discovery, flag the conflict instead of substituting other sources.
+
+Strip names and private details. Translate the job from any language into short English searches, one concept at a time.
 
 - **Job and journey:** verb + object, then the state before or after it. “Termin verschieben” → `reschedule`, `change date`, `no availability`.
 - **Mechanism:** try professional synonyms and adjacent patterns. For changing many items, compare `bulk actions`, `multi-select` and `selection toolbar`.
@@ -43,8 +45,8 @@ Read the suggestion type before selecting it. Check the active platform, filters
 ## Test competing approaches
 
 1. Start with the job. Refine noisy results by state or mechanism. For sparse results, remove one constraint, try a synonym or cross domains while preserving the decision and stakes (e.g. reserving a seat vs a time slot).
-2. Open independent examples from different searches. Trace entry, action, feedback and next state via Screens and Prototype where available. Seek an opposite approach and a case that could disprove your preference, including cancellation, failure or recovery. Count repeated captures of one solution once.
-3. Rank by task fit, constraints and observed behavior, not popularity. Stop when further searches repeat the same trade-offs and the important states are covered, or when you exhaust accessible evidence. Report gaps rather than treating missing results as proof.
+2. Compare independent approaches across searches. Count repeated captures once. For visual decisions, inspect variants in relevant contexts. For interactions, trace the sequence in Screens or Prototype, including failure and recovery where relevant. Seek a counterexample that challenges your preference.
+3. Rank by task fit and observed evidence, not popularity. Stop when new searches no longer change the decision or accessible evidence runs out. Report gaps rather than treating missing results as proof.
 
 ## Inspect motion, not the poster
 
@@ -73,4 +75,4 @@ Open the images in order. Replace the sample times with closer points around ons
 
 Cite verified detail links discovered during this search. Reopen each to confirm the example, not a results page or media URL. Pair observations with trade-offs and a recommendation. Separate inference from what you saw. A common pattern is not proof of usability.
 
-Adapt the principle with the product's own voice, components, tokens and assets. Check narrow and wide layouts, keyboard and focus, contrast, reduced motion, loading, empty, error, retry and undo where relevant. For advice, stop at the recommendation. For implementation, verify the changed interaction in the target product.
+Adapt the principle with the product's own voice, components, tokens and assets. Check narrow and wide layouts, keyboard and focus, contrast, reduced motion, loading, empty, error, retry and undo where relevant. For advice, stop at the recommendation. For implementation, verify the result in the target product.
