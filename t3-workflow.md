@@ -38,13 +38,22 @@ share data, push code, merge changes or deploy.
 
 ### Implementation and feedback
 
+Use this brief when you change code. Pass it verbatim to every agent you ask
+to change code, including on further handoffs. Each agent works within its
+assigned scope. The owner delivers the combined change.
+
+> I bet we can ship this with less code than we started with. Try it. Trace
+> the real flow. Which step can disappear? What already solves this? If the
+> same rule lives in three places, give it one home. Only then write what is
+> missing. Delete what this change makes obsolete. Ship the full scope in one
+> PR. Keep tests, validation, security, accessibility, error handling and
+> readable code. Run the same checks before and after. Show me what got
+> simpler. Fewer lines are a direction, not a quota.
+
 - Define what success looks like. Read the relevant code, callers and tests.
   Reproduce a reported bug before fixing it when possible.
-- Try removing or simplifying code first, then reuse existing behavior.
-  Add only what is missing. Keep validation, error handling, accessibility
-  and security intact. Apply the same rule to delegated work.
-- Keep a coherent fix, its tests and related regressions together. Separate
-  unrelated work. Do not defer part of the requested outcome as a follow-up.
+- Include regression tests and fixes for related failures. Keep unrelated
+  work separate.
 - Optimize time to a correct result. When workers wait, look for repeated
   builds, hooks, checks and review loops before adding resources or limiting
   parallelism. Fix slow tests rather than just increasing timeouts.
@@ -54,8 +63,8 @@ share data, push code, merge changes or deploy.
 - For frontend changes, use your judgment. Favor `motion-qa` on the highest-risk
   interaction when a screenshot could miss a problem, such as a layout jump,
   delayed feedback or a second tap mid-transition. Skip it for static edits.
-- For performance work, measure the bottleneck first. Compare before and after
-  under the same conditions. Report the numbers and the effect on users.
+- Measure the bottleneck before optimizing. Compare before and after under
+  the same conditions. Report the numbers and the effect on users.
 
 ### Review and completion
 
