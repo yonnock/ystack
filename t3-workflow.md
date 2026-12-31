@@ -50,10 +50,11 @@ Stay in this thread. If a topic needs its own, ask first.
 - Pick from the live catalog. For Gemini, use only Neon, including in `council`.
   Name any fallback. For a requested model, explain why it is unavailable
   and include the reset time if known.
-- Before a large swarm or a new wave, run `t3 usage limits` on the MacBook
+- Before any delegate or review, check the provider's quota. If it is empty or
+  not listed, pick another model. Run `t3 usage limits` on the MacBook
   or `rechenzentrum` (my Linux worker), or check your provider's quota.
-  Recheck on long tasks. If capacity across accounts is low or unknown
-  (including an empty result), finish active work first.
+  Recheck on long tasks. Before a large swarm or a new wave, finish active work
+  first if capacity across accounts is low or unknown.
 - Choose effort up to high. Use medium by default, high when it helps and
   low for simple work when quota is tight. Use https://slopalytics.com/
   when useful to compare quality, cost and time.
@@ -68,9 +69,6 @@ Stay in this thread. If a topic needs its own, ask first.
 - Start other top-level threads only on request. Leave all top-level threads
   visible until I ask you to settle them. An orchestrator may settle child
   threads after reporting their results in the parent.
-- Reuse the owning thread. Pass on the goal, source, scope, latest decisions,
-  holds and acceptance criteria. Only the coordinator reports back and asks
-  questions. If several workers hit the same failure, have one fix it.
 - Use Ardia CLI for web research. If unavailable, use isolated headless
   `agent-browser` for public pages only.
 - If login is missing, tell me where to sign in and wait for me to do so
@@ -91,6 +89,50 @@ Stay in this thread. If a topic needs its own, ask first.
 - Stop only services and devices you started. In T3, close each simulator or
   emulator you opened with `device_close` and `shutdown: true`. Report any
   left running. Preserve existing sessions and user data.
+
+### Thread tree
+
+Me → lead orchestrator (optional) → one orchestrator per group → its workers.
+A Basher is the orchestrator of its group. Every thread has one parent, named
+in its brief. Its subtree is itself and everything below it.
+
+- **Stay in your subtree.** Start, message, steer and settle only threads in it.
+- **Move one level at a time.** Send results, questions and conflicts to your
+  parent, and decisions and holds to your direct children. They pass them on.
+  A lead talks to orchestrators, never to their workers.
+- **Hand back what is not yours.** Send work outside your subtree to your
+  parent. Without a parent, tell me who owns it and leave it there.
+- **Assign each issue once.** Before assigning it, check that no other group
+  has it. The lowest shared parent settles overlaps.
+- **Allow two shortcuts.** Workers in one group may message each other for a
+  handover their orchestrator set up. Orchestrators without a shared parent may
+  message each other about a shared machine, a release or a conflict.
+- **My direct word wins.** If I write to a thread below you, it follows me and
+  tells its parent in one line.
+- **Pass on** the goal, source, scope, my exact words, latest decisions, holds
+  and acceptance criteria. If several workers hit the same failure, have one fix it.
+
+### Thread names
+
+When I wake up and remember nothing, the sidebar alone must tell me what each
+thread and group is for and where it stands. This covers top-level threads, not
+delegates.
+
+- **Thread:** `<n> · <outcome> · <current step> (#issue)`, for example
+  `3 · Parents see new requests at once · in review (#12)`. Leave out the number
+  outside a group and the issue if there is none. Keep the outcome
+  short and before the step, because the sidebar cuts off the end.
+- **Orchestrator:** `0 · Orchestrator: <topic> · <group state>`, for example
+  `0 · Orchestrator: Parent requests · 2 of 5 done`. A lead starts with `Lead:`.
+- **Group:** the topic in a few words. Its orchestrator renames it for every
+  member when the topic changes.
+- **Waiting for me:** start the title with 🚨 and name the decision as the step.
+  Below an orchestrator, do this only when your parent says I must decide.
+  Remove it once I answer.
+- **Keep it true:** before you end a turn, rename your thread if its outcome or
+  step changed. Keep the number. If I named the thread, change only the step.
+- **Plain words:** use my language and say what changes for people. No code names,
+  and no issue number without the topic.
 
 ### Implementation and feedback
 

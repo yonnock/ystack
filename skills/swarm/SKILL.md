@@ -32,9 +32,10 @@ your own provider: native subagents can block the thread. Then end your turn.
 A local delegate runs only in this thread's project. For a slice in another
 project, launch a thread there with `notifyOnCompletion`.
 
-Each brief stands alone: goal, slice, sources, what the neighbours own, how to
-check the result, and what to return: a verdict with evidence per item, then what
-was not checked. Workers that write get a worktree, commit there, open no PR.
+Each brief stands alone: its parent (this thread), goal, slice, sources, what the
+neighbours own, how to check the result, and what to return: a verdict with evidence
+per item, then what was not checked. Workers that write get a worktree, commit
+there, open no PR.
 
 Before a bulk delete or rewrite, run one slice as a pilot and check it yourself.
 
