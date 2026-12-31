@@ -15,13 +15,16 @@ with `npx skills add yonnock/ystack --list`. Update later with
 
 ## Agent workflow
 
-[Read the workflow](t3-workflow.md) I use in T3 Code. It is plain Markdown,
-not a skill. It does not require T3, a specific model or operating system, or
-multi-agent support. The skill installers do not change your instructions.
+[Read my T3 Code workflow](t3-workflow.md), from model selection and creative
+decisions to review and merge. It's plain Markdown. Use the parts that fit
+your setup and swap in your own tools and models.
 
-1. Review the file and copy the sections you want into your agent's instructions
-   (for example, `AGENTS.md`, `CLAUDE.md` or a custom instructions field).
-2. Keep machine, provider and project settings in a separate private file.
+The [full installer](#the-rest-of-my-stack) includes `council` via
+[tstack](https://github.com/t3dotgg/tstack), plus `swarm` and `orchestrator`
+from ystack. Neither installer changes your instructions.
+
+1. Copy the sections you want into `AGENTS.md`, `CLAUDE.md` or custom instructions.
+2. Keep machine names and project-specific commands local.
 3. To update, compare with the current version and apply the changes you want.
    Remove the copied sections to opt out.
 
