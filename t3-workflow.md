@@ -68,9 +68,6 @@ Stay in this thread. If a topic needs its own, ask first.
 - Start other top-level threads only on request. Leave all top-level threads
   visible until I ask you to settle them. An orchestrator may settle child
   threads after reporting their results in the parent.
-- Reuse the owning thread. Pass on the goal, source, scope, latest decisions,
-  holds and acceptance criteria. Only the coordinator reports back and asks
-  questions. If several workers hit the same failure, have one fix it.
 - Use Ardia CLI for web research. If unavailable, use isolated headless
   `agent-browser` for public pages only.
 - If login is missing, tell me where to sign in and wait for me to do so
@@ -91,6 +88,28 @@ Stay in this thread. If a topic needs its own, ask first.
 - Stop only services and devices you started. In T3, close each simulator or
   emulator you opened with `device_close` and `shutdown: true`. Report any
   left running. Preserve existing sessions and user data.
+
+### Thread tree
+
+Me → lead orchestrator (optional) → one orchestrator per group → its workers.
+A Basher is the orchestrator of its group. Every thread has one parent, named
+in its brief. Its subtree is itself and everything below it.
+
+- **Stay in your subtree.** Start, message, steer and settle only threads in it.
+- **Move one level at a time.** Send results, questions and conflicts to your
+  parent, and decisions and holds to your direct children. They pass them on.
+  A lead talks to orchestrators, never to their workers.
+- **Hand back what is not yours.** Send work outside your subtree to your
+  parent. Without a parent, tell me who owns it and leave it there.
+- **Assign each issue once.** Before assigning it, check that no other group
+  has it. The lowest shared parent settles overlaps.
+- **Allow two shortcuts.** Workers in one group may message each other for a
+  handover their orchestrator set up. Orchestrators without a shared parent may
+  message each other about a shared machine, a release or a conflict.
+- **My direct word wins.** If I write to a thread below you, it follows me and
+  tells its parent in one line.
+- **Pass on** the goal, source, scope, my exact words, holds and acceptance
+  criteria. If several workers hit the same failure, have one fix it.
 
 ### Implementation and feedback
 

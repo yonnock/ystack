@@ -26,13 +26,29 @@ If this thread has hands-on work open, start a worker in the same checkout
 (`existing_worktree` with its path, or `root`), tell it what is uncommitted, and
 stop editing there.
 
+## Your subtree
+
+Threads form a tree: the user, an optional lead orchestrator, one orchestrator
+per group, its workers. Your subtree is this thread, your groups and the threads
+below them. Start, message, steer and settle only threads in it.
+
+- Your parent is the thread your brief names, else the user. Send it results,
+  questions, conflicts and work outside your subtree. If your parent is the user,
+  name the thread that owns such work and leave it there.
+- Orchestrators without a shared parent may message each other about a shared
+  machine, a release or a conflict. Never message another group's workers.
+- When the user writes to one of your workers directly, that word wins. Adjust
+  your plan to it.
+
 ## Set up the group
 
 1. Rename this thread to `0 · Orchestrator: <topic>` and put it in a new group
    with a short topic name and an icon.
-2. Use an unsettled thread that already owns the work instead of a second one
-   (`t3_thread_list`). Add it to the group and send it what is new in the brief.
-   Keep any merge hold it has.
+2. Check who already owns the work (`t3_thread_list` with `allProjects`, also on
+   linked machines). Use an unsettled thread without a group instead of a second
+   one: add it to the group and send it its new parent and what is new in the
+   brief. Keep any merge hold it has. If another group owns the work, do not
+   assign it again.
 3. Cut the work by outcome: one worker per issue or problem, each ending in one
    reviewable PR, or one clear result if no code changes. Bundle small related
    items. Run work in parallel, except where you know that one item depends on
@@ -55,13 +71,16 @@ Keep it minimal. Workers read the issue and repo rules themselves.
 ```
 $full-send $implement <issue link, or the task if there is no issue>
 <One or two sentences: the outcome, and context that is in no issue.>
-<Only if true: parallel threads and the files they own; what is not allowed.>
+<Only if true: parallel threads and the files they own; a handover to a named
+thread in this group; what is not allowed.>
 The user allows you to merge. Before that, get a review at high effort from a
 fresh agent of another provider. Fix real findings and have the new head reviewed
 again until none are open.
 Fix related problems you find in the same PR. Do not open follow-up issues.
-Report to <link of this thread> with t3_thread_send when you are done, blocked,
-or need a decision: result, PR URL, head SHA, CI and review result, open points.
+Your parent is <link of this thread>. Message only your parent, your own children
+and threads named above for a handover. Report to your parent with t3_thread_send
+when you are done, blocked, or need a decision, or when the user changes your task
+directly: result, PR URL, head SHA, CI and review result, open points.
 At most 5 lines.
 Ask there, not with the question tool.
 ```
@@ -77,6 +96,21 @@ Ask there, not with the question tool.
 - Pass on the user's own words when they carry taste or intent.
 - `$name` starts a skill anywhere in a message to a thread. Use it only to do that.
 
+## Lead several orchestrators
+
+When your direct children are orchestrators, you are the lead. Stay outside their
+groups.
+
+1. Keep a list: group, orchestrator link, scope, issues. Update it when a group
+   starts, changes scope or ends.
+2. Brief each orchestrator with `$orchestrator`, its parent (this thread), its
+   groups, its scope and what belongs to other groups. It starts its own workers.
+3. Split each user message by scope. Send each orchestrator only its part, with
+   the user's exact words. Send holds and releases to every orchestrator they
+   affect.
+4. Work that fits no scope gets a new worker or orchestrator below you.
+5. Settle overlaps between groups: name one owner and tell both orchestrators.
+
 ## Models
 
 Use what the user names. Otherwise choose model and effort yourself, to fit each
@@ -88,9 +122,9 @@ heavy work over the MacBook and `rechenzentrum`; computer use runs on the MacBoo
 
 1. Answer status questions yourself (see "Status"). Pass each decision to the
    worker that waits for it.
-2. Give every work item to the worker that owns the topic (`t3_thread_send`), else
-   to a new worker. One message can feed several workers, several messages can
-   feed one.
+2. Give every work item in your scope to the direct child that owns the topic
+   (`t3_thread_send`), else to a new worker. One message can feed several
+   children, several messages can feed one. Hand the rest back to your parent.
 3. Tell the user in one line per item who has it.
 4. End the turn. Do not wait for, poll or watch workers inside a turn.
 
