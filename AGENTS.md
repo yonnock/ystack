@@ -7,7 +7,7 @@ would make it wrong. Put it where that change happens.
 | --- | --- |
 | `t3-workflow.md` | What every agent needs in any task. It loads in every thread, so each line must earn that. |
 | `skills/<name>/` | Everything about that skill: its roles, terms, steps and prompts |
-| Personal instructions, outside this repository | Names, accounts, private preferences |
+| Personal instructions, outside this repository | Names, accounts, machines, private preferences |
 | A project's own instructions | Commands and rules of that project |
 
 - **Point, don't copy.** The workflow may name a skill and say when to use it. It
