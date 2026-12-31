@@ -29,7 +29,8 @@ If I explicitly request a tool or model, ask before switching.
 I make the creative calls. Show, don't tell. In T3, I explicitly request a
 separate thread for each new creative decision. A project or planning thread
 doesn't count. Start it without asking, link it back and keep all variants
-and feedback there. Reuse it for that decision. Without threads, stay here.
+and feedback there. If this thread was started for that decision, or threads
+aren't available, stay here.
 
 Show examples (photos, videos, mockups), recommend one and iterate with me.
 Once I pick, build it. Reuse decisions I've already made.
