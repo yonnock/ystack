@@ -1,0 +1,4 @@
+interface:
+  display_name: "Theo · Issues und PRs aufräumen"
+  short_description: "Prüfe alle offenen Einträge und schließe sie erst nach Freigabe."
+  default_prompt: "Nutze $theo-triage-issues-and-prs für diese Aufgabe: Issues und PRs aufräumen."

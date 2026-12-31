@@ -56,6 +56,24 @@ internal names, private URLs or confidential examples.
 | `pr-screenshots` | Uploads screenshots to a GitHub pull request or issue as native attachments (in German) |
 | `resource-efficiency` | Keeps code and agent commands light on CPU, memory, disk, network and tokens |
 
+### Theo prompts
+
+Adapted from [Theo's](https://x.com/theo) coding agent prompts. The five hunts
+use [T3 Code](https://github.com/pingdotgg/t3code) to keep looking for wins
+while separate agents implement and measure each confirmed improvement.
+
+| Skill | What it does |
+| --- | --- |
+| `theo-speed-up-app` | Hunts for runtime wins under real and adverse conditions |
+| `theo-simplify-code` | Hunts for simpler ways to deliver the same behavior across whole features |
+| `theo-remove-ai-slop` | Hunts for generated clutter and checks whether each removal is safe |
+| `theo-trim-test-suite` | Hunts for redundant and flaky tests while protecting regression coverage |
+| `theo-reduce-agent-cpu-and-ram` | Hunts for CPU and memory bottlenecks in agent workflows |
+| `theo-speed-up-tool-calls` | Finds slow tool calls in session history and ranks potential time savings |
+| `theo-speed-up-ci` | Ranks CI improvements by runtime, cost and risk |
+| `theo-build-evals-from-failures` | Turns recurring agent failures into reproducible evaluations with Claude Code |
+| `theo-triage-issues-and-prs` | Reviews open issues and pull requests and asks before closing any |
+
 ### Agent teams
 
 These need [T3 Code](https://github.com/pingdotgg/t3code). `orchestrator` also uses

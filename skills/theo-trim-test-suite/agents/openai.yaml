@@ -1,0 +1,4 @@
+interface:
+  display_name: "Theo · Tests ausmisten"
+  short_description: "Finde instabile und doppelte Tests. Behalte wirksame Tests."
+  default_prompt: "Nutze $theo-trim-test-suite für diese Aufgabe: Tests ausmisten."

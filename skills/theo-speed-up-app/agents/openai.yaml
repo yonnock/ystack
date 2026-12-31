@@ -1,0 +1,4 @@
+interface:
+  display_name: "Theo · App beschleunigen"
+  short_description: "Miss und verkürze Start-, Lade- und Reaktionszeiten."
+  default_prompt: "Nutze $theo-speed-up-app für diese Aufgabe: App beschleunigen."

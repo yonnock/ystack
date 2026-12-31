@@ -1,0 +1,4 @@
+interface:
+  display_name: "Theo · Code vereinfachen"
+  short_description: "Vereinfache ganze Abläufe, ohne Funktionen zu verlieren."
+  default_prompt: "Nutze $theo-simplify-code für diese Aufgabe: Code vereinfachen."
