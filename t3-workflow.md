@@ -71,9 +71,11 @@ Stay in this thread. If a topic needs its own, ask first.
 - Reuse the owning thread. Pass on the goal, source, scope, latest decisions,
   holds and acceptance criteria. Only the coordinator reports back and asks
   questions. If several workers hit the same failure, have one fix it.
-- For web research, use Ardia CLI. If unavailable, use headless
-  `agent-browser` for public pages. For signed-in work, use the machine with
-  the existing session. Delegate there if needed. Never copy credentials.
+- Use Ardia CLI for web research. If unavailable, use isolated headless
+  `agent-browser` for public pages only.
+- If login is missing, tell me where to sign in and wait for me to do so
+  in Ardia. Never use personal browser sessions or copy credentials.
+  Pass this rule to delegates.
 - For localhost checks and screenshots, run `agent-browser` on the app host.
   Reuse installed Chrome or Chromium. Use the T3 browser only on request.
   Reserve Playwright for repository tests and existing scripts.
