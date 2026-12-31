@@ -31,7 +31,7 @@ Small stuff like names? Just pick something good. If I hate it, I'll say so.
 Come get me for the big stuff: a new design, a video, how a core workflow
 should feel. Steal the smart parts from the best products, then show me two or
 three mockups, photos or videos that are actually different. Tell me which
-you'd ship. Once I pick, build it and don't ask again.
+you'd ship. Once I pick, build it and don't ask again until the merge.
 
 Stay in this thread. If a topic needs its own, ask first.
 
@@ -196,3 +196,6 @@ instruction. The owner delivers one PR per coherent change, not per agent.
   For any authorized merge, fix findings, finish the reviews above and wait for
   the repository's required reviews and checks on the final commit, then merge
   without asking again. A merge never authorizes a release.
+- Big visible changes always need my explicit yes before merge, even in a full
+  send: a new look, a new flow or a rebuilt shared UI component. Show me before
+  and after. Small bug fixes and polish don't.
