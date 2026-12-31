@@ -1,6 +1,9 @@
 ---
 name: motion-qa
-description: Record and inspect real UI workflows for flashes, jumps, awkward transitions, slow feedback and interactions that break under fast input. Use for motion QA, human-paced browser demos, or frame-by-frame review of an existing screen recording.
+description: >-
+  Use when a UI change affects motion or timing, to review an existing screen
+  recording, or to make a human-paced demo. Check for flashes, jumps, delayed
+  feedback and interactions that break under fast input. Skip static edits.
 ---
 
 # Motion QA
@@ -9,6 +12,18 @@ Keep **evidence** separate from **presentation**. A nice cursor, a trimmed pause
 a rendered mock cannot prove the app responded well. For an existing video, start
 at Scan. For a demo alone, use the cursor and skip diagnostics unless needed.
 
+## What good looks like
+
+Pick the interaction where a screenshot is most likely to hide a problem.
+Follow it through completion, cancellation or retry as appropriate.
+
+- The first visible response acknowledges the input. About 100 ms is a useful
+  target for feedback, not a deadline for the whole operation.
+- Motion explains what changed. Related elements move together, targets stay
+  under the pointer and loading states don't flash between settled states.
+- The next action works as soon as it is safe. Reversing direction continues
+  from the current position. Removing unnecessary motion is a valid fix.
+
 ## Capture
 
 Use a disposable session and fictional data. Define a visible postcondition for
@@ -16,6 +31,8 @@ each action, including dismissal, recovery and a second attempt. Dry-run on a
 resettable fixture. Keep recording, traces and frames local unless sharing is
 authorized. Do not replay real submissions.
 
+For native apps, use the platform recorder and pass the resulting video to Scan.
+For the web, `pace.py` prepares the batch; it does not operate the browser.
 With agent-browser (tested on 0.45.1), open the target in your own named session,
 set the viewport, stage the initial state and put the steps in a JSON batch.
 Use stable selectors across re-renders. Example for a toggle:
@@ -24,7 +41,8 @@ Use stable selectors across re-renders. Example for a toggle:
 [["wait","button"],["click","button"],["wait","[aria-expanded=true]"],["click","button"],["wait","[aria-expanded=false]"],["wait","500"]]
 ```
 
-From the skill folder, with SESSION, FLOW and a fresh absolute OUT directory set:
+From the skill folder, set SESSION to your session name, FLOW to the JSON file
+and OUT to a fresh absolute directory for each run. Reset the fixture between runs.
 
 ```sh
 python3 scripts/pace.py --profile normal --seed 42 < "$FLOW" > "$OUT/steps.json" &&
@@ -38,31 +56,46 @@ agent-browser --session "$SESSION" record start "$OUT/raw.mp4" --fps 60 &&
 - The seed varies **pauses** by ±18%, not browser scheduling. Plain clicks use
   the browser's eased approach. For explicit paths use `mouse move X Y --human
   --duration 350 --seed 42` and verify the target before pressing.
-- Reset and run `fast` (short pauses, no added glide) for interruption bugs.
-  Wait for input readiness, not animation completion. Confirm the second action
-  actually landed mid-transition; use event timestamps if it matters. Use
-  `deliberate` for reading time. Check keyboard and reduced motion where relevant.
+- Start with `normal`. Use `deliberate` for reading time or delayed changes.
+  For interruptible transitions, also try `fast` (short pauses, no added glide).
+  Reverse a toggle, dismiss a panel while it opens or navigate away during
+  loading. Choose the most relevant case, not every combination.
+- Wait for input readiness, not animation completion. Compare the second input
+  timestamp with the transition start and end or cancellation. If it missed,
+  shorten the gap or report interruption as unverified. A fast run alone
+  does not prove overlap.
+- For dialogs and menus, open by keyboard, dismiss with Escape and check where
+  focus returns. On touch, try a second tap, a cancelled swipe or opening
+  the on-screen keyboard as applicable.
+- For motion changes, repeat with reduced motion. In a separate light-mode
+  browser session use `agent-browser --session "$SESSION" set media light reduced-motion`.
+  Verify the preference took effect and the outcome remains clear without
+  unnecessary movement.
 - For a separate demonstration add `--cursor` to record start. Leave it off
   for analysis: pointer motion can hide small changes. Preserve raw timing.
   Close only sessions you created, including on failure.
 
 ## Scan
 
+From the skill folder, index first. For an existing recording, substitute its
+path and work on a local copy. Pick a zero-based event from the index before
+running the second command (example: event 0).
+
 ```sh
 uv run scripts/scan.py "$OUT/raw.mp4"
-uv run scripts/scan.py "$OUT/raw.mp4" --event 1 --tiles 12
+uv run scripts/scan.py "$OUT/raw.mp4" --event 0 --tiles 12
 ```
 
-Read the text index first. Times are milliseconds from the first decoded frame;
-boxes are left/top/right/bottom in encoded pixels. The adjacent JSON lists all
-events. Inspect only relevant PNGs, not entire recordings. Start with short
-flashes, unexpected motion after settling, and the transition around each
-reported problem. The sheet includes the preceding frame, peak change and
-neighbors, and the end. Reversals flag patches that change and return in consecutive frames, not
-necessarily bugs. The sheet prioritizes the largest ones. For flashes during
-motion, inspect the reversal list and use `--tiles 48` at 60 fps; a sparse
-sheet can miss a flash. For
-exact detail extract the original decoded frame by its sheet number:
+The adjacent JSON lists all events. Times are milliseconds from the first
+decoded frame; boxes are left/top/right/bottom in encoded pixels.
+
+**An event is a time window, not a transition.** Several clicks can share one
+event, and one transition can span several. Inspect only relevant windows.
+Start with up to 12 tiles per event. The sheet includes the preceding frame,
+peak change and neighbors, and the end. Reversals mark pixels that change
+and immediately return, not necessarily bugs. For suspected flashes, check
+the reversal list and use `--tiles 48` at 60 fps. Sparse sheets can miss them.
+For detail, extract the original frame by its sheet number:
 
 ```sh
 ffmpeg -v error -i "$OUT/raw.mp4" -vf 'select=eq(n\,17)' -frames:v 1 "$OUT/detail.png"
@@ -89,3 +122,9 @@ A missing event is not evidence that an action worked.
   to outcome, not absolute video offsets. Report trigger, timestamp, observed
   effect, evidence, and anything not reproduced. Keep a regression assertion
   about behavior rather than exact frame counts.
+
+## Done when
+
+Verify the expected outcome, including recovery and any interruption you
+tested. Account for unexpected motion and report untested cases explicitly.
+For fixes, keep short before/after evidence of the same interaction.
