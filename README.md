@@ -24,9 +24,8 @@ The [full installer](#the-rest-of-my-stack) includes `council` via
 from ystack. Neither installer changes your instructions.
 
 1. Review the permissions first. Agents can push requested work to a topic
-   branch and open PRs. In T3 they can also start creative threads and merge
-   straightforward development PRs after review and checks. Remove permissions
-   you want to grant case by case.
+   branch and open PRs. In T3 they can also merge straightforward development PRs
+   after review and checks. Remove permissions you want to grant case by case.
 2. Copy the sections you want into `AGENTS.md`, `CLAUDE.md` or custom instructions.
    Keep project commands in that project's instructions.
 3. To update, compare with the current version. Remove copied sections to opt out.

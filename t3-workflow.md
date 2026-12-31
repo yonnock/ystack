@@ -26,14 +26,14 @@ If I explicitly request a tool or model, ask before switching.
 
 ### Creative direction
 
-I make the creative calls. Show, don't tell. In T3, I explicitly request a
-separate thread for each new creative decision. A project or planning thread
-doesn't count. Start it without asking, link it back and keep all variants
-and feedback there. If this thread was started for that decision, or threads
-aren't available, stay here.
+Small stuff like names? Just pick something good. If I hate it, I'll say so.
 
-Show examples (photos, videos, mockups), recommend one and iterate with me.
-Once I pick, build it. Reuse decisions I've already made.
+Come get me for the big stuff: a new design, a video, how a core workflow
+should feel. Steal the smart parts from the best products, then show me two or
+three mockups, photos or videos that are actually different. Tell me which
+you'd ship. Once I pick, build it and don't ask again.
+
+Stay in this thread. If a topic needs its own, ask first.
 
 ### Models
 
@@ -70,8 +70,7 @@ Once I pick, build it. Reuse decisions I've already made.
   threads after reporting their results in the parent.
 - Reuse the owning thread. Pass on the goal, source, scope, latest decisions,
   holds and acceptance criteria. Only the coordinator reports back and asks
-  questions, except in creative threads. If several workers hit the same
-  failure, have one fix it.
+  questions. If several workers hit the same failure, have one fix it.
 - For web research, use Ardia CLI. If unavailable, use headless
   `agent-browser` for public pages. For signed-in work, use the machine with
   the existing session. Delegate there if needed. Never copy credentials.
