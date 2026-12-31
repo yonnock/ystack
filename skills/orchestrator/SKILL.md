@@ -73,9 +73,9 @@ $full-send $implement <issue link, or the task if there is no issue>
 <Only if true: parallel threads and the files they own; a handover to a
 thread in this group, by link; what is not allowed.>
 The user allows you to merge. Before that, get a review at high effort from a
-fresh agent, of another provider if one has quota. Fix real findings, then have
-only the fixes reviewed once more. If a serious finding stays open, do not merge;
-report it.
+fresh agent, of another provider if one has quota. Fix real findings and
+have the fixes reviewed until no serious finding is open. If you cannot resolve
+one, do not merge; report it.
 Fix related problems you find in the same PR. Do not open follow-up issues.
 Your parent is <link of this thread>. Report there with t3_thread_send when you
 are done, blocked or need a decision: result, PR URL, head SHA, CI and review
@@ -159,9 +159,9 @@ start its title with 🚨 only if the user must answer in that thread.
 ## Merge and settle
 
 1. Workers merge their own PR when CI is green for the reported head and no
-   serious review finding is open. Fixes after round two need no new review. When
-   a report says done, confirm the PR state with one command: merged, or ready if
-   held. Ask the worker for what is missing.
+   serious review finding is open. When a report says done, confirm the
+   PR state with one command: merged, or ready if held. Ask the worker for what is
+   missing.
 2. Hold a merge only if the user truly must look: it would irreversibly change
    or delete production data, it depends on an open product decision, or the user
    asked to see it. UI changes are merged and shown with screenshots. Required

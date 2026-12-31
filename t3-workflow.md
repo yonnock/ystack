@@ -164,15 +164,18 @@ instruction. The owner delivers one PR per coherent change, not per agent.
 
 ### Review and completion
 
-- Review against the original goal. For meaningful changes, get one independent
-  review, from another provider if available. Verify findings with evidence.
-  Don't expand scope for a score.
-- Use `council` only when I ask for it, or for security, possible data loss or
-  architecture that is hard to reverse.
-- Stop after two review rounds per change, `council` included. A new commit,
-  reviewer or skill does not reset the count. Round two checks only the fixes.
-  Verify later fixes yourself; they need no new review. If a serious finding stays
-  open, don't merge; tell me. This overrides skills that repeat until all approve.
+- Review against the original goal, and choose the review by risk:
+
+  | Change | Review |
+  | --- | --- |
+  | Small and low-risk | Check it yourself, then merge |
+  | Normal, with an open question | One independent reviewer, from another provider if available |
+  | Tenant isolation, permissions, data migration, or when I ask | `council` |
+
+- Verify findings with evidence. Repeat the review until no serious finding is
+  open. There is no round limit. Later rounds check only the fixes and what they
+  affect. Minor findings and scores need no extra round, even if a skill repeats
+  until all approve. Never merge with a serious finding open.
 - Before each review round, check quota as described under Models. Skip providers
   whose quota is empty or unknown and name them in the report. Two reviewers are
   enough for `council`. If only your own provider has quota, use a fresh agent there.
