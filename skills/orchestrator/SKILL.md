@@ -42,7 +42,8 @@ below them. Start, message, steer and settle only threads in it.
 
 ## Set up the group
 
-1. Rename this thread to `0 · Orchestrator: <topic>` and put it in a new group
+1. Rename this thread to `0 · Orchestrator: <topic> · <group state>`, such as
+   `2 of 5 done`, and put it in a new group
    with a short topic name and an icon.
 2. Check who already owns the work (`t3_thread_list` with `allProjects`, also on
    linked machines). Use an unsettled thread without a group instead of a second
@@ -55,7 +56,8 @@ below them. Start, message, steer and settle only threads in it.
    another or changes the same files.
 4. Start each worker with `t3_thread_launch` in its project and its own worktree.
    Then add it to the group with the same group id, name and icon. Title:
-   `<n> · <outcome> (#issue)`, clear to someone who sees only the sidebar.
+   `<n> · <outcome> · <current step> (#issue)`, clear to someone who sees only the
+   sidebar and remembers nothing.
 5. Schedule the check (see "Workers that fall asleep").
 
 Use `delegate_task` instead for short read-only work the user never needs to
@@ -83,6 +85,8 @@ when you are done, blocked, or need a decision, or when the user changes your ta
 directly: result, PR URL, head SHA, CI and review result, open points.
 At most 5 lines.
 Ask there, not with the question tool.
+Before you end a turn, rename this thread if its step changed. Keep the format:
+<n> · <outcome> · <current step> (#issue). Start with 🚨 if it waits for the user.
 ```
 
 - For work without code changes, leave out the skills and the merge and PR lines.
@@ -140,6 +144,14 @@ wait, and handles questions that hang in a worker thread (`t3_pending_request`).
 A check with nothing to report is one line. Pause it while everything waits for
 the user, and resume it when work can continue. After creating it, add the
 returned id to its prompt, and delete it when you settle the last worker.
+
+## Names
+
+The user reads the sidebar first, often the next morning. In each turn that changes
+the group, update the state in your own title. In each scheduled check, compare
+every title in your group with the real state and correct stale ones with
+`t3_thread_update`. When the topic changes, rename the group for every member. If
+the user named a thread, change only its step.
 
 ## Decisions
 

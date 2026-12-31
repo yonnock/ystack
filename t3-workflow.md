@@ -112,6 +112,26 @@ in its brief. Its subtree is itself and everything below it.
 - **Pass on** the goal, source, scope, my exact words, holds and acceptance
   criteria. If several workers hit the same failure, have one fix it.
 
+### Thread names
+
+When I wake up and remember nothing, the sidebar alone must tell me what each
+thread and group is for and where it stands. This covers top-level threads, not
+delegates.
+
+- **Thread:** `<n> · <outcome> · <current step>`, for example
+  `3 · Parents see new requests at once · in review`. Outside a group, leave out
+  the number. Put the outcome before the step, because the sidebar cuts off the end.
+- **Orchestrator:** `0 · Orchestrator: <topic> · <group state>`, for example
+  `0 · Orchestrator: Parent requests · 2 of 5 done`.
+- **Group:** the topic in a few words. Its orchestrator renames it for every
+  member when the topic changes.
+- **Waiting for me:** start the title with 🚨 and name the decision as the step.
+  Remove it once I answer.
+- **Keep it true:** before you end a turn, rename your thread if its outcome or
+  step changed. Keep the number. If I named the thread, change only the step.
+- **Plain words:** use my language and say what changes for people. No code names,
+  and no issue number without the topic.
+
 ### Implementation and feedback
 
 Use this brief when you change code. Pass it verbatim to every agent you ask
