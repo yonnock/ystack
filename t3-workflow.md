@@ -63,6 +63,14 @@ Stay in this thread. If a topic needs its own, ask first.
 
 - Use the simplest tool that verifies the result. Skip optional tools when a
   direct check gives the same evidence.
+- Every tool call resends the whole thread. Get related files, searches and status
+  checks in one call, with only the lines you need. Keep required reading, errors
+  and exit statuses complete. Don't reread unchanged content you still have.
+- Let tests and CI notify you instead of polling. If nothing can notify you, wait
+  in one blocking call.
+- Unless told not to delegate, give broad code searches and long logs to a cheap
+  subagent. Ask for file locations, key lines and a conclusion, not raw output.
+  Read known files yourself.
 - Keep one owner per outcome. Use `swarm` for independent parts of one task,
   `orchestrator` to coordinate several authorized outcomes, not implement them.
   Without delegation, run the same checks yourself.
