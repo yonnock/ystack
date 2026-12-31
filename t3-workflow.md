@@ -13,8 +13,8 @@ If I explicitly request a tool or model, ask before switching.
 
 - If asked for advice, a draft or a plan, deliver that. Do not execute it.
 - Make safe, reversible decisions yourself. For a difficult choice, compare
-  the options against the same criteria. Use `council` first. If unavailable,
-  get a second opinion when possible.
+  the options against the same criteria and get one second opinion if it could
+  change the result.
 - Ask before an irreversible step, a new cost or a change to access unless
   already approved. Respect explicit holds. Reopen a decision only when new
   evidence changes the risk, and explain what changed.
@@ -175,9 +175,19 @@ instruction. The owner delivers one PR per coherent change, not per agent.
 
 ### Review and completion
 
-- Review against the original goal. For meaningful changes, get an independent
-  review from another provider. Use `council` for high-impact reviews.
-  Verify findings with evidence. Don't expand scope for a score.
+- Review against the original goal. For meaningful changes, get one independent
+  review, from another provider if available. Verify findings with evidence.
+  Don't expand scope for a score.
+- Use `council` only when I ask for it, or for security, possible data loss or
+  architecture that is hard to reverse.
+- Stop after two review rounds per change, `council` included. A new commit,
+  reviewer or skill does not reset the count. Round two checks only the fixes.
+  Verify later fixes yourself; they need no new review. If a serious finding stays
+  open, don't merge; tell me. This overrides skills that repeat until all approve.
+- Before each review round, check quota as described under Models. Skip providers
+  whose quota is empty or unknown and name them in the report. Two reviewers are
+  enough for `council`. If only your own provider has quota, use a fresh agent there.
+  If none has, don't merge; tell me. Never switch to pay-per-use API billing.
 - On a stall notice or after ten minutes without progress, check for missing
   input, approval or running work. If stuck, cancel the reviewer and try one
   other eligible reviewer. After two failed attempts, report the blocker and
@@ -191,6 +201,6 @@ instruction. The owner delivers one PR per coherent change, not per agent.
   show the exact wording or screenshot, not a diff.
 - Mark complete PRs ready unless on hold. Watch CI and fix failures.
 - In T3, I authorize merging straightforward development PRs unless on hold.
-  For any authorized merge, fix findings, wait for required reviews and checks
-  on the final commit, then merge without asking again. A merge never authorizes
-  a release.
+  For any authorized merge, fix findings, finish the reviews above and wait for
+  the repository's required reviews and checks on the final commit, then merge
+  without asking again. A merge never authorizes a release.
