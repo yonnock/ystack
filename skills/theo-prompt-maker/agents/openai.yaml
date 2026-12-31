@@ -1,0 +1,4 @@
+interface:
+  display_name: "Theo · Aus einem Ziel einen Hunt-Prompt schreiben"
+  short_description: "Eine mutige Wette und zwei gezielte Nachfragen."
+  default_prompt: "Schreibe mit $theo-prompt-maker einen Hunt-Prompt für weniger Datenverkehr und kürzere Ladezeiten."
