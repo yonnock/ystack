@@ -1,0 +1,4 @@
+interface:
+  display_name: "Theo · Überflüssigen KI-Code entfernen"
+  short_description: "Prüfe vor dem Löschen, ob der Code noch gebraucht wird."
+  default_prompt: "Nutze $theo-remove-ai-slop für diese Aufgabe: Überflüssigen KI-Code entfernen."

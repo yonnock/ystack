@@ -1,0 +1,4 @@
+interface:
+  display_name: "Theo · Aus Agentenfehlern Evals bauen"
+  short_description: "Mach wiederkehrende Fehler reproduzierbar."
+  default_prompt: "Nutze $theo-build-evals-from-failures für diese Aufgabe: Aus Agentenfehlern Evals bauen."

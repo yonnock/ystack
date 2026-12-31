@@ -1,0 +1,4 @@
+interface:
+  display_name: "Theo · Tool-Aufrufe beschleunigen"
+  short_description: "Finde heraus, auf welche Tools Agenten am längsten warten."
+  default_prompt: "Nutze $theo-speed-up-tool-calls für diese Aufgabe: Tool-Aufrufe beschleunigen."

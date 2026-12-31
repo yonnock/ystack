@@ -1,0 +1,4 @@
+interface:
+  display_name: "Theo · CI schneller und günstiger machen"
+  short_description: "Vergleiche Laufzeit, Kosten und Risiko der Änderungen."
+  default_prompt: "Nutze $theo-speed-up-ci für diese Aufgabe: CI schneller und günstiger machen."

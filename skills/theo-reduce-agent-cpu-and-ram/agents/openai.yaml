@@ -1,0 +1,4 @@
+interface:
+  display_name: "Theo · CPU- und RAM-Verbrauch der Agenten senken"
+  short_description: "Finde Engpässe in bisherigen Agentenläufen."
+  default_prompt: "Nutze $theo-reduce-agent-cpu-and-ram für diese Aufgabe: CPU- und RAM-Verbrauch der Agenten senken."
