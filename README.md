@@ -109,6 +109,7 @@ These need [T3 Code](https://github.com/pingdotgg/t3code). `orchestrator` also u
 
 | Skill | What it does |
 | --- | --- |
+| `mobbin-research` | Uses Ardia to compare real apps, sites, flows and motion on Mobbin before making design decisions |
 | `motion-qa` | Replays UI workflows with seeded pacing and isolates short transitions in timestamped filmstrips |
 | `responsive-screenshots` | Screenshots every view at six device sizes and reports horizontal overflow |
 | `ui-before-after-generic` | Captures verified before/after screenshot pairs of a UI change |

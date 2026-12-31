@@ -1,0 +1,6 @@
+interface:
+  display_name: "Mobbin Research"
+  short_description: "Compare real UI flows, layouts and motion before designing"
+  default_prompt: "Use $mobbin-research to find relevant examples and recommend what to adapt for this design."
+policy:
+  allow_implicit_invocation: true
