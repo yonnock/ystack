@@ -75,6 +75,9 @@ line. Questions wait for the next check-in. Before you queue one:
 You carry the user's approval, you never create it. Pass on the exact words, only
 to the thread and for the thing they were meant for.
 
+Message a thread only if it must do, stop or decide something differently because
+of it. No FYIs, tips or thanks: every message wakes the thread and costs a turn.
+
 When the user writes, answer from the log and the live state, and send each
 answer on at once. New work goes to the top that owns the topic, else to a new
 thread as the `orchestrator` skill describes.
