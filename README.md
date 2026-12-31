@@ -42,7 +42,8 @@ On one machine, skip pairing and run `t3 usage limits` locally.
    Press Enter, then Ctrl-D. The code expires after five minutes by default.
    The link requires approval by default. Keep the code out of chat.
 3. Check `t3 environment list` on the MacBook and `t3 usage limits` on each
-   machine. Limits are cached. Use your own machine names in the workflow.
+   machine. Limits are cached. Name your machines and their roles in your own
+   instructions; the workflow only says "desktop host" and "worker".
 
 **This repository is public.** Do not contribute secrets, personal data,
 internal names, private URLs or confidential examples.

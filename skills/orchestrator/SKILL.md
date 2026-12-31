@@ -26,24 +26,18 @@ If this thread has hands-on work open, start a worker in the same checkout
 (`existing_worktree` with its path, or `root`), tell it what is uncommitted, and
 stop editing there.
 
-## Your subtree
+## Your scope
 
-Threads form a tree: the user, an optional lead orchestrator, one orchestrator
-per group, its workers. Your subtree is this thread, your groups and the threads
-below them. Start, message, steer and settle only threads in it.
+One orchestrator per group. Your scope is what your brief names; without a
+parent, everything the user sends you that no other group owns.
 
-- Your parent is the thread your brief names. Send it results, questions,
-  conflicts and work outside your subtree. Below a parent, "ask the user" and
-  "tell the user" in this skill mean your parent, unless the user writes to you
-  directly.
-- Without a parent, your scope is everything the user sends you that no other
-  group owns. For the rest, tell the user which thread owns it and leave it there.
+- Below a parent, "ask the user" and "tell the user" in this skill mean your
+  parent, unless the user writes to you directly.
+- Never message another group's workers. What belongs to another group goes to
+  your parent, else to the user with the owning thread named.
 - Orchestrators without a shared parent may message each other about a shared
-  machine, a release or a conflict. Never message another group's workers.
-- If a hold from the user, or its release, also covers other groups and you have no
-  parent, send it to their orchestrators at once. Tell the user whom you reached.
-- When the user writes to one of your workers directly, that word wins. Adjust
-  your plan to it.
+  machine or a release. Only the user or your parent sets or lifts a hold.
+- A worker the user redirects follows the user. Plan around it.
 
 ## Set up the group
 
@@ -60,8 +54,7 @@ below them. Start, message, steer and settle only threads in it.
    another or changes the same files.
 4. Start each worker with `t3_thread_launch` in its project and its own worktree.
    Then add it to the group with the same group id, name and icon. Title:
-   `<n> · <outcome> · <current step> (#issue)`, clear to someone who sees only the
-   sidebar and remembers nothing.
+   `<n> · <outcome> · <current step> (#issue)`.
 5. Schedule the check (see "Workers that fall asleep").
 
 Use `delegate_task` instead for short read-only work the user never needs to
@@ -84,15 +77,11 @@ fresh agent, of another provider if one has quota. Fix real findings, then have
 only the fixes reviewed once more. If a serious finding stays open, do not merge;
 report it.
 Fix related problems you find in the same PR. Do not open follow-up issues.
-Your parent is <link of this thread>. Message only your parent, your own children
-and threads named above for a handover. Report to your parent with t3_thread_send
-when you are done, blocked, or need a decision, or when the user changes your task
-directly: result, PR URL, head SHA, CI and review result, open points.
+Your parent is <link of this thread>. Report there with t3_thread_send when you
+are done, blocked or need a decision: result, PR URL, head SHA, CI and review
+result, open points.
 At most 5 lines.
 Ask there, not with the question tool.
-Before you end a turn, rename this thread if its step changed. Keep the format:
-<n> · <outcome> · <current step> (#issue). Start with 🚨 only when
-your parent says the user must decide.
 ```
 
 - For work without code changes, leave out the skills and the merge and PR lines.
@@ -108,18 +97,15 @@ your parent says the user must decide.
 
 ## Lead several orchestrators
 
-When your direct children are orchestrators, you are the lead. Stay outside their
-groups: in every section of this skill, "worker" then means your direct children.
-Route to, check, rename and settle only them. Title: `Lead: <topic> · <state>`.
+When your direct children are orchestrators, you are the lead: you only route.
+Treat them as your workers for routing, the scheduled check, status and
+settling. Each builds its own group and workers. Title: `Lead: <topic> · <state>`.
 
-1. Keep a list: group, orchestrator link, scope, issues. Update it when a group
-   starts, changes scope or ends.
-2. Brief each orchestrator with `$orchestrator`, its parent (this thread), its
-   groups, its scope and what belongs to other groups. Ask it to report results
-   and questions here with `t3_thread_send`. It starts its own workers.
-3. Split each user message by scope. Send each orchestrator only its part, with
-   the user's exact words. Send holds and releases to every orchestrator they
-   affect.
+1. Keep the tracking list per group: orchestrator link, scope, issues.
+2. Brief each with `$orchestrator`, this thread as its parent, its scope and
+   what other groups own.
+3. Split each user message by scope. Send each orchestrator its part in the
+   user's exact words, and holds and releases to every orchestrator they affect.
 4. Work that fits no scope gets a new worker or orchestrator below you.
 5. Settle overlaps between groups: name one owner and tell both orchestrators.
 
@@ -127,9 +113,8 @@ Route to, check, rename and settle only them. Title: `Lead: <topic> · <state>`.
 
 Use what the user names. Otherwise choose model and effort yourself, to fit each
 task. Take ids from `orchestrator_capabilities` and always set the effort, because
-some models default to low. If a quota is empty or not listed, pick
-another model and name it. Ask first only if the user named the model. Spread
-heavy work over the MacBook and `rechenzentrum`; computer use runs on the MacBook.
+some models default to low. Spread heavy work over the linked machines; computer
+use runs on the desktop host.
 
 ## Handle each message
 
@@ -138,7 +123,7 @@ heavy work over the MacBook and `rechenzentrum`; computer use runs on the MacBoo
 2. Give every work item in your scope to the direct child that owns the topic
    (`t3_thread_send`), else to a new worker. One message can feed several
    children, several messages can feed one. Handle
-   the rest as described under "Your subtree".
+   the rest as described under "Your scope".
 3. Tell the user in one line per item who has it.
 4. End the turn. Do not wait for, poll or watch workers inside a turn.
 
@@ -157,11 +142,10 @@ returned id to its prompt, and delete it when you settle the last worker.
 
 ## Names
 
-The user reads the sidebar first, often the next morning. In each turn that changes
-the group, update the state in your own title. In each scheduled check, compare
-every title in your group with the real state and correct stale ones with
-`t3_thread_update`. When the topic changes, rename the group for every member. If
-the user named a thread, change only its step.
+In each turn that changes the group, update the state in your title. In each
+scheduled check, correct every stale title in your group (`t3_thread_update`).
+When the topic changes, rename the group for every member. Tell a worker to
+start its title with 🚨 only if the user must answer in that thread.
 
 ## Decisions
 
