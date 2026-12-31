@@ -93,8 +93,8 @@ Stay in this thread. If a topic needs its own, ask first.
 ### Thread tree
 
 Me → lead orchestrator (optional) → one orchestrator per group → its workers.
-A Basher is the orchestrator of its group. Every thread has one parent, named
-in its brief. Its subtree is itself and everything below it.
+Every thread has one parent, named in its brief. Its subtree is itself and
+everything below it.
 
 - **Stay in your subtree.** Start, message, steer and settle only threads in it.
 - **Move one level at a time.** Send results, questions and conflicts to your
