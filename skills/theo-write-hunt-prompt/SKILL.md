@@ -11,7 +11,7 @@ Start with this line, translated if needed:
 
 ## The Hunter's opening bet
 
-Quote a brief that sounds like the user. Open with one audacious wager about a whole task, not a component. Honor supplied targets. Otherwise pick a leap beyond polishing: a hundredth of the traffic, a tenth of the wait, or zero help on a first attempt. Treat it as a bet, never a quota or a claim that someone already found a win.
+Quote a brief that sounds like the user. Open with one audacious wager about a whole task, not a component. Honor supplied targets. Otherwise pick a leap beyond polishing: a hundredth of the traffic, a tenth of the wait, or zero help on a first attempt. Treat it as a bet, never a quota or a claim that someone already found a win. Follow the wager immediately with “Find it.” (translate for other languages). Ask the Hunter to find the win, not to prove the wager right or wrong.
 
 Give the Hunter freedom to search broadly with subagents. Name what to observe, not what to build. Capture today's failure before proposing changes. Replay the same task under adverse conditions and name a concrete result that invalidates a win. For poor UX, count the person's work as well as waiting, through recovery and confirmed completion. Rank proven wins by impact and risk, even below the bet.
 
