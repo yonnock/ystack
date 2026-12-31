@@ -94,7 +94,6 @@ while separate agents implement and measure each confirmed improvement.
 | `theo-speed-up-tool-calls` | Finds slow tool calls in session history and ranks potential time savings |
 | `theo-speed-up-ci` | Ranks CI improvements by runtime, cost and risk |
 | `theo-build-evals-from-failures` | Turns recurring agent failures into reproducible evaluations with Claude Code |
-| `theo-triage-issues-and-prs` | Reviews open issues and pull requests and asks before closing any |
 
 ### Agent teams
 
