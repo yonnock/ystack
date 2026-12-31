@@ -39,8 +39,8 @@ share data, push code, merge changes or deploy.
 ### Implementation and feedback
 
 Use this brief when you change code. Pass it verbatim to every agent you ask
-to change code, including on further handoffs. Each agent works within its
-assigned scope. The owner delivers the combined change.
+to change code, along with their scope, permissions and the same handoff
+instruction. The owner delivers one PR per coherent change, not per agent.
 
 > I bet we can ship this with less code than we started with. Try it. Trace
 > the real flow. Which step can disappear? What already solves this? If the
