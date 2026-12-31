@@ -1,0 +1,5 @@
+interface:
+  display_name: "Mega-Orchestrator"
+  short_description: "One contact for all running threads, with check-ins"
+policy:
+  allow_implicit_invocation: false

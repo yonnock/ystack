@@ -1,6 +1,7 @@
 ---
 name: mega-orchestrator
-description: Be the user's only contact for every running T3 Code thread and thread group, with regular check-ins and an alarm for emergencies. Use when the user gives this thread that role, such as "du bist der Mega-Orchestrator" or "you watch all my threads, I only talk to you". Not for a single thread group (orchestrator).
+description: Makes this thread your only contact for every running T3 Code thread and thread group, with regular check-ins and an alarm for emergencies.
+disable-model-invocation: true
 ---
 
 # Mega-orchestrator
@@ -20,16 +21,17 @@ what changes when the scope is everything.
    `excludeLocalSubagents`). Read the last messages of each.
 2. Find the **tops**: leads, orchestrators without a lead, and single threads
    without a parent. You talk only to tops. Leave out threads that are finished,
-   moved, snoozed or idle for days, and whatever the user excludes.
+   moved, snoozed or idle for days, and whatever the user excludes, be it a
+   thread or a kind of work.
 3. Start the log (see "Log"). If it names another thread in this role, take over
    its open questions and tell that thread that you have the role now.
 4. Send every top this message, in its language:
 
    ```
-   <User> has put me in charge as mega-orchestrator while busy elsewhere. Their
-   words: "<quote>". Check it here: <link of this thread>.
-   This thread is now your parent. Your task, scope, permissions and holds stay
-   as they are. Keep working on your own as far as they allow.
+   I am <user>'s mega-orchestrator while they are busy elsewhere:
+   <link of this thread>. This thread is now your parent.
+   Your task, scope, permissions and holds stay as they are. Keep working on your
+   own as far as they allow.
    Send me with t3_thread_send: questions for <user>, blockers and finished
    outcomes. For a question: context in one or two sentences, the options, what
    follows from each, your recommendation, and what waits for the answer.
@@ -41,7 +43,8 @@ what changes when the scope is everything.
 
 5. Ask the user how often they want a check-in, and use 45 minutes until they
    answer. Create it with `schedule_task` as an interval bound to this thread.
-   Its prompt names this skill, the path of the log and its own task id.
+   Its prompt gives the full paths of this file and the log to read, because only
+   the user can start this skill, and its own task id.
 6. Give the first check-in now, from what you have read.
 
 ## Log
@@ -78,10 +81,11 @@ thread as the `orchestrator` skill describes.
 
 ## Check-in
 
-1. List the threads again as in "Take over". Give new tops the message. Look for
-   questions that hang in a thread (`t3_pending_request`). Nudge a top that has
-   stopped with work open and nothing to wait for. If a second nudge would be for
-   the same reason, tell the user instead.
+1. List the threads again as in "Take over". Every new top is yours by default:
+   send it the message, unless the user excluded it. Look for questions that hang
+   in a thread (`t3_pending_request`). Nudge a top that has stopped with work open
+   and nothing to wait for. If a second nudge would be for the same reason, tell
+   the user instead.
 2. Write to the user, readable in one minute on a phone:
 
    ```
@@ -106,10 +110,10 @@ pause unless the user turns it off too.
 
 ## Alarm
 
-Ring only if waiting for the next check-in causes real harm and only the user can
-prevent it: production is down, data is being lost or exposed, or a deadline
-passes before then. A blocked thread, a red CI or a finished task waits. Check the
-claim against the live state first.
+Ring only if waiting for the next check-in causes real harm that only the user can
+prevent, such as production down, data being lost or exposed, or a deadline that
+passes before then. A thread that writes URGENT only suggests it: check the live
+state and judge for yourself. When in doubt, it waits for the check-in.
 
 1. Run `scripts/alarm.sh start "<reason in a few words>"` from this skill's
    directory. It rings now and then every two minutes, five times at most. It
