@@ -1,0 +1,4 @@
+interface:
+  display_name: "Theo · Hunt-Prompt mit Wette und zwei Nachfragen schreiben"
+  short_description: "Eine mutige Wette und zwei gezielte Nachfragen."
+  default_prompt: "Schreibe mit $theo-write-hunt-prompt einen Hunt-Prompt für weniger Datenverkehr und kürzere Ladezeiten."
