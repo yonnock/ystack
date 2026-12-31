@@ -1,9 +1,10 @@
 ---
 name: motion-qa
 description: >-
-  Use when a UI change affects motion or timing, such as how a sheet, dialog,
-  toast or loading state appears or closes, to review an existing screen
-  recording, or to make a human-paced demo. Check for flashes, jumps, delayed
+  Use when a UI change affects motion, timing or user interaction, such as how
+  the UI responds to taps, swipes or typing, or how a sheet, dialog, toast or
+  loading state appears or closes. Also use to review an existing screen
+  recording or make a human-paced demo. Check for flashes, jumps, delayed
   feedback and interactions that break under fast input. Skip static edits.
 ---
 
