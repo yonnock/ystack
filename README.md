@@ -104,6 +104,7 @@ These need [T3 Code](https://github.com/pingdotgg/t3code). `orchestrator` also u
 | --- | --- |
 | `swarm` | Splits one task over several parallel agents, checks their results and writes one report |
 | `orchestrator` | Turns a thread into the orchestrator of a thread group, or the lead of several: it splits, routes and reports while other threads do the work |
+| `mega-orchestrator` | Makes a thread your only contact for everything that runs: it collects questions from all thread groups, checks in at your interval and rings an alarm on your Mac in an emergency |
 
 ### Frontend
 
