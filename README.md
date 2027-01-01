@@ -76,9 +76,10 @@ internal names, private URLs or confidential examples.
 ### Theo prompts
 
 Use `theo-write-hunt-prompt` to turn a goal or even a vague complaint into a
-copyable T3 prompt. It writes a bold bet and two follow-ups for stalled hunts.
-It does not start the hunt. For example: “The app feels slow even when the
-pages load quickly.”
+copyable T3 prompt. It writes a bold bet, two follow-ups for stalled hunts and
+a rule for new ones after that, so the hunt runs until you stop it or your
+budget runs out. It does not start the hunt. For example: “The app feels slow
+even when the pages load quickly.”
 
 Adapted from [Theo's](https://x.com/theo) coding agent prompts. The five hunts
 use [T3 Code](https://github.com/pingdotgg/t3code) to keep looking for wins
