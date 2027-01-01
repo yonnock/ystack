@@ -62,6 +62,7 @@ internal names, private URLs or confidential examples.
 
 | Skill | What it does |
 | --- | --- |
+| `less-code` | Finds steps to remove and code to reuse before implementing a change |
 | `test-audit` | Finds and removes low-value, duplicative or implementation-coupled tests |
 | `pr-merge-prompt` | Turns a list of pull requests into a prompt for a sequential review and merge loop |
 | `hill-climb-prompt-maker` | Writes optimization-loop prompts with baselines, verifiers and stopping rules |

@@ -123,9 +123,10 @@ top-level thread is for and where it stands.
 
 ### Implementation and feedback
 
-Use this brief when you change code. Pass it verbatim to every agent you ask
-to change code, along with their scope, permissions and the same handoff
-instruction. The owner delivers one PR per coherent change, not per agent.
+Use this brief when you change code. Require every implementation agent to
+load the `less-code` skill before changing code. Pass on the scope, permissions
+and this same requirement. The owner delivers one PR per coherent change,
+not per agent.
 
 > I bet we can ship this with less code than we started with. Try it. Trace
 > the real flow. Which step can disappear? What already solves this? If the
