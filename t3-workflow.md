@@ -65,7 +65,9 @@ Stay in this thread. If a topic needs its own, ask first.
   direct check gives the same evidence.
 - Every tool call resends the whole thread. Get related files, searches and status
   checks in one call, with only the lines you need. Keep required reading, errors
-  and exit statuses complete. Don't reread unchanged content you still have.
+  and exit statuses complete.
+- Reuse results that are still valid and keep caches warm. Don't repeat work,
+  such as rereading unchanged content you still have.
 - Let tests and CI notify you instead of polling. If nothing can notify you, wait
   in one blocking call.
 - Unless told not to delegate, give broad code searches and long logs to a cheap
@@ -161,6 +163,12 @@ not per agent.
 - Use `motion-qa` by default whenever a UI change affects motion, transitions,
   timing or interaction feedback. Focus on the highest-risk interaction.
   Skip purely static edits.
+- Treat performance and resource efficiency as part of correctness in every
+  implementation. Consider the full user journey and how resource consumption
+  scales with data, usage and time. Identify unnecessary work, anticipate
+  bottlenecks and verify meaningful performance risks with measurements. Prefer
+  simple, efficient solutions without sacrificing correctness, security or
+  maintainability.
 - Measure the bottleneck before optimizing. Compare before and after under
   the same conditions. Report the numbers and the effect on users.
 

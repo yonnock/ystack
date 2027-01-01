@@ -43,8 +43,8 @@ For qualitative work, specify a stable rubric, examples and an independent
 human or model evaluation where appropriate. Label subjective judgments; an
 unreliable rubric is a verifier problem to solve before claiming improvement.
 
-Use `unknown-unknowns` and `extrapolate-knowledge` if available and relevant;
-otherwise apply their lenses directly. Look for hidden constraints, second-order
+Use `unknown-unknowns` and `extrapolate-knowledge` if available and relevant.
+Either way, look for hidden constraints, second-order
 bottlenecks and cheap tests that could overturn the main assumption. Carry only
 decision-changing insights into the prompt, not a generic risk checklist.
 

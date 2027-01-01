@@ -54,8 +54,8 @@ internal names, private URLs or confidential examples.
 
 | Skill | What it does |
 | --- | --- |
-| `unknown-unknowns` | Surfaces risks, constraints and questions you have not thought to ask |
-| `extrapolate-knowledge` | Pushes what you already know into principles, predictions and next moves |
+| `unknown-unknowns` | Finds surprising blind spots that would change a decision, with evidence |
+| `extrapolate-knowledge` | Connects what you know into a larger model, what could disprove it and what follows |
 | `double-check-fact-check` | Verifies claims against primary sources and empirical checks |
 
 ### Engineering
@@ -67,12 +67,9 @@ internal names, private URLs or confidential examples.
 | `pr-merge-prompt` | Turns a list of pull requests into a prompt for a sequential review and merge loop |
 | `hill-climb-prompt-maker` | Writes optimization-loop prompts with baselines, verifiers and stopping rules |
 | `nh-overhaul` | Prepares a large change in three stages, each one HTML page: a verified report from parallel analyses, a deck of decision cards, and a plan of work packages for approval |
-| `stacked-pr-generic` | Builds, updates and merges stacked pull requests with GitHub's stack API |
 | `creating-team-skills` | Turns a non-obvious solution into a reusable skill for the team |
-| `fix-docker-dependencies` | Fixes "Module not found" errors from stale Docker dependency layers |
 | `gitguardian` | Checks GitGuardian results on a pull request and investigates secret alerts |
 | `pr-screenshots` | Uploads screenshots to a GitHub pull request or issue as native attachments (in German) |
-| `resource-efficiency` | Keeps code and agent commands light on CPU, memory, disk, network and tokens |
 
 ### Theo prompts
 
