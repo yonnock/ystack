@@ -23,7 +23,7 @@ external facts it depends on, or mark them unverified.
 
 ## Report
 
-Write connected prose:
+Write connected prose in this order.
 
 1. Lead with the larger model or question, in a few sentences.
 2. Ground it in the observations, and show how they connect. Mark inference as

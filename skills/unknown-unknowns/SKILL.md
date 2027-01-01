@@ -17,7 +17,7 @@ still unclear.
 
 ## Look outside it
 
-Go after the places their frame cannot see:
+Go after the places their frame cannot see.
 
 - How would someone who has done this for years, or watched it fail, say "that is
   not how it works"? Find the counterexample.
