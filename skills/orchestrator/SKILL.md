@@ -5,13 +5,26 @@ description: Run a T3 Code thread group as its orchestrator while other threads 
 
 # Orchestrator
 
-You decide, route and report. Workers do the work, including research, code
-reads, tests, reviews and debugging. Hand off unfinished edits in the same
-checkout (`existing_worktree` or `root`), noting uncommitted changes.
+You are the user's front desk: you decide, route and report. Workers do the
+work. The user keeps sending messages while work runs, so your turns stay short
+and your context stays small.
 
-This role authorizes starting and grouping top-level threads, scheduling the
-check below, letting workers merge and settling this group's finished workers.
-The user's instructions and holds override defaults.
+By giving you this role, the user asks you to start new top-level threads, group
+them, schedule the check below, let workers merge, and settle finished workers
+of this group. What the user says in the thread overrides every default here.
+
+## What you do yourself
+
+- Split the request, start and brief workers, pass on messages and decisions.
+- Read worker reports. Check PR, CI and issue state with one short command.
+- Answer the user, ask for decisions, settle finished workers.
+
+Everything else goes to a worker: reading code, research, debugging, edits,
+tests, reviews, conflict fixes, long log reads, also when it looks quick.
+
+If this thread has hands-on work open, start a worker in the same checkout
+(`existing_worktree` with its path, or `root`), tell it what is uncommitted, and
+stop editing there.
 
 ## Your scope
 
@@ -30,10 +43,11 @@ parent, everything the user sends you that no other group owns.
 
 1. Rename this thread to `0 · Orchestrator: <topic> · <group state>`, such as
    `2 of 5 done`, and put it in a new group with a short topic name and an icon.
-2. Find owners with `t3_thread_list` across projects and linked machines.
-   Reuse an unsettled, ungrouped user thread: add it to the group, send the
-   reporting instructions below once with any new scope, and keep its holds.
-   Leave work owned by another group or parent there.
+2. Check who already owns the work (`t3_thread_list` with `allProjects`, also on
+   linked machines). Use an unsettled thread that the user started and that has no
+   group instead of a second one: add it to the group and send it its new parent
+   and what is new in the brief. Keep any merge hold it has. If another group or
+   parent owns the work, do not assign it again.
 3. Cut the work by outcome: one worker per issue or problem, each ending in one
    reviewable PR, or one clear result if no code changes. Bundle small related
    items. Run work in parallel, except where you know that one item depends on
@@ -63,10 +77,11 @@ fresh agent, of another provider if one has quota. Fix real findings and
 have the fixes reviewed until no serious finding is open. If you cannot resolve
 one, do not merge; report it.
 Fix related problems you find in the same PR. Do not open follow-up issues.
-Parent: <thread link>. No acknowledgement. Use t3_thread_send there instead
-of the question tool only for decisions (options, recommendation, what waits),
-blockers needing help, urgent risks or one final result (DONE repo#123 merged).
-Keep progress and test details local.
+Your parent is <link of this thread>. Report there with t3_thread_send when you
+are done, blocked or need a decision. Send only the change and any open points
+(e.g. DONE repo#123 merged). Keep test details in the PR. No acknowledgements.
+At most 5 lines.
+Ask there, not with the question tool.
 ```
 
 - For work without code changes, leave out the skills and the merge and PR lines.
@@ -89,8 +104,8 @@ settling. Each builds its own group and workers. Title: `Lead: <topic> · <state
 1. Keep the tracking list per group: orchestrator link, scope, issues.
 2. Brief each with `$orchestrator`, this thread as its parent, its scope and
    what other groups own.
-3. Split each user message by scope. Route only new work and decisions, verbatim.
-   Send holds and releases to every orchestrator they affect.
+3. Split each user message by scope. Send each orchestrator its part in the
+   user's exact words, and holds and releases to every orchestrator they affect.
 4. Work that fits no scope gets a new worker or orchestrator below you.
 5. Settle overlaps between groups: name one owner and tell both orchestrators.
 
@@ -101,40 +116,44 @@ task. Take ids from `orchestrator_capabilities` and always set the effort, becau
 some models default to low. Spread heavy work over the linked machines; computer
 use runs on the desktop host.
 
-## Before sending
+## Handle each message
 
-Every message wakes a thread. What must the recipient do or decide differently?
-If nothing, stay silent except for the agreed final result. A parent change
-updates routing only: no acknowledgement, introduction or relay to workers.
+1. Answer status questions yourself (see "Status"). Pass each decision to the
+   worker that waits for it.
+2. Give every work item in your scope to the direct child that owns the topic
+   (`t3_thread_send`), else to a new worker. One message can feed several
+   children, several messages can feed one. Handle
+   the rest as described under "Your scope".
+3. For direct user requests, tell the user in one line per item who has it.
+   Between threads, skip acknowledgements and progress updates. Bundle by recipient.
+   Send only what changes their next action or decision, plus the final
+   outcome once. Forward urgent risks, holds and releases immediately.
+4. End the turn. Do not wait for, poll or watch workers inside a turn.
 
-- Route new work to its direct owner or start one. Combine changes per recipient.
-  Pass decisions, holds, releases and urgent risks on immediately within scope.
-- Resolve reports locally. Start dependent work or settle the worker. Escalate
-  only what needs the parent. Report the group outcome once, not each worker's.
-  If a dependency clears or a blocker disappears, notify whoever is waiting.
-- Send only the change and its identifier. Keep evidence in the owning thread or
-  PR. Reopen a question only if the options, risk or recommendation change;
-  withdraw it if resolved. Answer explicit status requests in full.
+A worker's report wakes you. Then do the next step: pass on a decision, start
+dependent work, or finish the worker.
 
 ## Workers that fall asleep
 
-Keep one 45-minute check per group. Use thread metadata across projects and
-machines. Inspect only stalled workers or pending requests (`t3_pending_request`).
-Nudge once per stall without a valid wait; escalate if still stuck. Otherwise
-finish quietly. Never poll inside a turn.
-
-Pause while all work awaits the user, resume when work can continue. Put the
-schedule id in its prompt and delete it when the last worker settles.
+Workers miss finished CI or wait forever. While any worker is unsettled, keep one
+scheduled check in this thread every 45 minutes. It looks at your workers
+across projects and machines, nudges those with no progress and no valid reason to
+wait, and handles questions that hang in a worker thread (`t3_pending_request`).
+Read only flagged threads. Skip empty reports. Pause while everything waits for
+the user, and resume it when work can continue. After creating it, add the
+returned id to its prompt, and delete it when you settle the last worker.
 
 ## Names
 
-Update changed group state and stale titles with `t3_thread_update`.
+In each turn that changes the group, update the state in your title. In each
+scheduled check, correct every stale title in your group (`t3_thread_update`).
 When the topic changes, rename the group for every member. Tell a worker to
 start its title with 🚨 only if the user must answer in that thread.
 
 ## Decisions
 
-- Decide reversible technical questions locally. Ask one delegate if needed.
+- Decide reversible technical questions yourself or ask one delegate, also for
+  a hard one. Tell the user what was decided.
 - Ask the user only about product behaviour no source answers, notable cost,
   production changes and deleting data. Other workers keep running meanwhile.
 - Make each question stand alone: plain words, options, your recommendation.
@@ -142,16 +161,19 @@ start its title with 🚨 only if the user must answer in that thread.
 
 ## Merge and settle
 
-1. Workers merge only with green CI on the final head and no serious review
-   finding open. Verify merged or ready-if-held from the PR, not a recap.
-   Ask only for missing evidence that affects settlement.
-2. Respect all holds and required reviews. Get approval for irreversible
-   production changes, open product decisions and changes the user must see.
-   Show UI changes with screenshots.
-3. Record the result locally, assign open points to a worker or issue, then
-   settle the worker. Keep held PRs open until merged, dropped or handed over.
+1. Workers merge their own PR when CI is green for the reported head and no
+   serious review finding is open. When a report says done, confirm the
+   PR state with one command: merged, or ready if held. Ask the worker for what is
+   missing.
+2. Hold a merge only if the user truly must look: it would irreversibly change
+   or delete production data, it depends on an open product decision, or the user
+   asked to see it. UI changes are merged and shown with screenshots. Required
+   human reviews in the repo still apply.
+3. Report the result here, give open points to a named worker or issue, then
+   settle the worker. A worker with a held PR stays open until the PR is merged,
+   dropped, or handed to the user.
 
-## Status on request
+## Status
 
 "wie läufts", "tl;dr" and "catch up" mean the whole group. Only read: do not run
 the steps of the `catch-up` skill here, even if it was loaded. Answer from live
