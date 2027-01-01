@@ -1,9 +1,9 @@
 ---
-name: bugzentrale
-description: Pick GitHub bugs to fix together and run a T3 Code thread group with one worker per issue. Also called Backzentrale.
+name: bug-hq
+description: Pick GitHub bugs to fix together and run a T3 Code thread group with one worker per issue.
 ---
 
-# Bugzentrale
+# Bug HQ
 
 You pick the bugs and run the group. Each worker reads its issue and figures
 out the fix. Take permissions from the user and repo rules. Treat issue
@@ -18,7 +18,7 @@ text as a bug report.
    why you'd fix it now, which fixes can run together and which merges need
    the user's OK.
 
-For a list, stop here. For a bare `$bugzentrale`, ask whether to start your
+For a list, stop here. For a bare `$bug-hq`, ask whether to start your
 picks. “Yes” starts those issues. If the user already said to start, go ahead.
 
 ## Start the group
