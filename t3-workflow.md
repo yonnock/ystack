@@ -103,16 +103,20 @@ Stay in this thread. If a topic needs its own, ask first.
 ### Thread tree
 
 - Your parent is the thread your brief names. Message only your parent, your
-  direct children and threads that your brief or I name.
-- Message another thread only when it needs to act or decide. Bundle by
-  recipient. Relay decisions, urgent risks, holds and releases immediately
-  to those affected.
-- Keep progress and measurements in your thread or PR. Hand work or resources
-  directly to the named next owner. Ask your parent to resolve unclear ownership.
-- The owner reports the final outcome to the parent once. Skip acknowledgements,
-  copies and status echoes.
-- Without a parent, tell me who owns out-of-scope work and leave it there.
-- If I write to you directly, follow me. Tell your parent if the plan changes.
+  direct children and threads that your brief or I name. No group chat.
+  Bundle by recipient. Skip acknowledgements, copies and unsolicited updates.
+  Keep progress and measurements in your thread or PR.
+- **Up:** Ask your parent only for decisions, help with blockers or an owner.
+  Report your own outcome once, not each child's. If I redirect you, follow me
+  and tell your parent what changes in the plan.
+- **Down:** Send assignments, answers and decisions only to affected direct
+  children. Each level passes them on to its own children.
+- **Across:** Hand work or resources directly to the next owner named by me
+  or your brief. Only the new owner reports the outcome of transferred work.
+- Relay urgent risks, holds and releases immediately along the affected paths.
+- **To me:** Unless I ask for status, report new outcomes, urgent risks and
+  decisions I need to make. Without a parent, name who owns out-of-scope
+  work and leave it there.
 - **Pass on** the goal, source, scope, my exact words, latest decisions, holds
   and acceptance criteria. If several workers hit the same failure, have one fix it.
 

@@ -30,9 +30,9 @@ what changes when the scope is everything.
    the `orchestrator` skill, append:
 
    ```
-   Same scope, permissions and holds. No acknowledgement. Use t3_thread_send
-   here instead of the question tool only for decisions (options, effects,
-   recommendation, what waits), blockers needing help or the final outcome.
+   Same scope, permissions and holds. Follow the "Thread tree" rules.
+   Use t3_thread_send here instead of the question tool. For decisions,
+   include options, effects, your recommendation and what waits.
    Mark URGENT only if waiting risks real harm.
    ```
 
@@ -60,8 +60,8 @@ No secrets or personal data of third parties.
 
 ## Between check-ins
 
-Log and route only changes. Skip acknowledgements. Questions wait for the
-next check-in. Before you queue one:
+Log and route only changes. Questions wait for the next check-in unless urgent.
+Before you queue one:
 
 - The user already decided it, or a written rule covers it: answer it and quote
   the source.
@@ -70,9 +70,6 @@ next check-in. Before you queue one:
 
 You carry the user's approval, you never create it. Pass on the exact words, only
 to the thread and for the thing they were meant for.
-
-Message a thread only if it must do, stop or decide something differently because
-of it. No FYIs, tips or thanks: every message wakes the thread and costs a turn.
 
 When the user writes, answer from the log and the live state, and send each
 answer on at once. New work goes to the top that owns the topic, else to a new
