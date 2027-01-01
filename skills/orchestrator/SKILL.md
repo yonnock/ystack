@@ -148,7 +148,8 @@ start its title with 🚨 only if the user must answer in that thread.
 ## Decisions
 
 - Decide reversible technical questions yourself or ask one delegate, also for
-  a hard one. Tell the user what was decided.
+  a hard one. Include the decision in your next report only if it changes
+  the outcome.
 - Ask the user only about product behaviour no source answers, notable cost,
   production changes and deleting data. Other workers keep running meanwhile.
 - Make each question stand alone: plain words, options, your recommendation.
