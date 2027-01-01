@@ -13,6 +13,7 @@ import re
 import socket
 import subprocess
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -20,11 +21,24 @@ import psutil
 
 
 def local():
+    # An unchanged counter is not evidence that the whole machine is idle.
+    before = psutil.cpu_times()
+    time.sleep(1)
+    after = psutil.cpu_times()
+    # Linux already includes guest time in user and nice.
+    total = sum(
+        getattr(after, k) - getattr(before, k)
+        for k in after._fields
+        if k not in ("guest", "guest_nice")
+    )
+    idle = after.idle - before.idle
+    if not 0 <= idle <= total or total == 0:
+        return dict(label=socket.gethostname(), status="CPU sample unavailable")
     ram = psutil.virtual_memory()
     return dict(
         label=socket.gethostname(),
         cpuCount=psutil.cpu_count(),
-        cpuUsedPercent=psutil.cpu_percent(interval=0.5),
+        cpuUsedPercent=round(100 * (1 - idle / total), 1),
         memoryAvailableGb=round(ram.available / 1e9, 1),
         memoryTotalGb=round(ram.total / 1e9, 1),
         diskFreeGb=round(psutil.disk_usage(Path.home()).free / 1e9, 1),
@@ -38,6 +52,10 @@ def read_json(*cmd):
 
 
 def remote(link, aliases):
+    if not isinstance(link, dict) or not all(
+        isinstance(link.get(key), str) for key in ("label", "environmentId", "status")
+    ):
+        return dict(label="T3 link", status="invalid link metadata")
     row = dict(label=link["label"], environmentId=link["environmentId"])
     alias = aliases.get(link["environmentId"])
     if link["status"] != "reachable":
@@ -108,7 +126,7 @@ def display(rows):
     for row in rows:
         label = "".join(c for c in row["label"] if c.isprintable())
         if "status" in row:
-            print(f"{label}: {row['status']}")
+            print(label + ": " + "".join(c for c in row["status"] if c.isprintable()))
         else:
             print(
                 f"{label}: CPU {100 - row['cpuUsedPercent']:.1f}% free ({row['cpuCount']} logical)"

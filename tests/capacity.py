@@ -4,6 +4,7 @@
 # ///
 """Run with uv run tests/capacity.py. No T3 server or network required."""
 
+import psutil
 import runpy
 import subprocess
 from pathlib import Path
@@ -44,3 +45,16 @@ with patch("subprocess.check_output") as run:
     run.return_value = b"{}"
     rows = probe["snapshot"]()
     assert rows[0]["label"] == sample["label"] and "status" in rows[1]
+
+with (
+    patch("psutil.cpu_times", return_value=psutil.cpu_times()),
+    patch("time.sleep"),
+):
+    assert "status" in probe["local"]()
+
+with patch.dict(
+    remote.__globals__, read_json=lambda *args: [{}, dict(link, status="expired")]
+):
+    rows = probe["snapshot"]()
+    assert rows[1]["status"] == "invalid link metadata"
+    assert rows[2]["status"] == "expired"

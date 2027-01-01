@@ -20,7 +20,8 @@ use `uv run --script ~/.agents/skills/capacity/scripts/ystack capacity`.
 
 ## Add a machine
 
-Link it in T3. The next check discovers it automatically. T3 tools expose
+Link it in T3. That is enough for agents, but the terminal needs an SSH
+alias to show metrics, not just the machine name. T3 tools expose
 metrics; the terminal's `t3 environment list --json` exposes only link status.
 For direct terminal measurements, map each trusted environment ID to an existing
 SSH alias in `$XDG_CONFIG_HOME/ystack/ssh.json` (default ~/.config/ystack/ssh.json)
@@ -30,17 +31,18 @@ on the calling host. Example:
 {"environment-id-from-t3": "build-worker"}
 ```
 
-Only configured aliases are contacted, never a label supplied by a peer.
+Use a simple SSH name (letters, digits, underscores, dots or hyphens), not
+`user@host`. Set the user in your SSH config. Only configured aliases are contacted, never a label supplied by a peer.
 SSH runs the installed command with `--local --json` in parallel, without
 forwarding an agent or prompting. No recursive discovery. Verify the mapping
 when a host changes. Remove the entry to stop probing it.
 
 ## Interpret and troubleshoot
 
-- The CLI samples CPU for half a second, uses OS-available RAM and reports
+- The CLI samples CPU for one second, uses OS-available RAM and reports
   the home filesystem in decimal GB. Its JSON reports CPU **used** percent;
   the text shows free percent. Unlike T3 it does not measure pressure or
-  adjust for T3 resource limits. Values can differ between samples.
+  adjust for T3 resource limits. Prefer T3 readings when available.
 - A row with `status` has no measurement. A successful exit can include such
   rows. If discovery fails, run `t3 environment list --json` and check T3 is
   running. For missing T3 `machine` fields, check both server versions.
