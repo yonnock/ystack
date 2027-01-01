@@ -1,0 +1,153 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["psutil>=7,<8"]
+# ///
+"""Read capacity, never schedule work. SSH targets come only from local config."""
+
+import argparse
+import json
+import math
+import os
+import re
+import socket
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import psutil
+
+
+def local():
+    # An unchanged counter is not evidence that the whole machine is idle.
+    before = psutil.cpu_times()
+    time.sleep(1)
+    after = psutil.cpu_times()
+    # Linux already includes guest time in user and nice.
+    total = sum(
+        getattr(after, k) - getattr(before, k)
+        for k in after._fields
+        if k not in ("guest", "guest_nice")
+    )
+    idle = after.idle - before.idle
+    if not 0 <= idle <= total or total == 0:
+        return dict(label=socket.gethostname(), status="CPU sample unavailable")
+    ram = psutil.virtual_memory()
+    return dict(
+        label=socket.gethostname(),
+        cpuCount=psutil.cpu_count(),
+        cpuUsedPercent=round(100 * (1 - idle / total), 1),
+        memoryAvailableGb=round(ram.available / 1e9, 1),
+        memoryTotalGb=round(ram.total / 1e9, 1),
+        diskFreeGb=round(psutil.disk_usage(Path.home()).free / 1e9, 1),
+    )
+
+
+def read_json(*cmd):
+    return json.loads(
+        subprocess.check_output(cmd, timeout=10, stderr=subprocess.DEVNULL)
+    )
+
+
+def remote(link, aliases):
+    if not isinstance(link, dict) or not all(
+        isinstance(link.get(key), str) for key in ("label", "environmentId", "status")
+    ):
+        return dict(label="T3 link", status="invalid link metadata")
+    row = dict(label=link["label"], environmentId=link["environmentId"])
+    alias = aliases.get(link["environmentId"])
+    if link["status"] != "reachable":
+        return dict(row, status=link["status"])
+    if not alias:
+        return dict(row, status="needs T3 tools or SSH alias")
+    if not isinstance(alias, str) or not re.fullmatch(
+        r"[a-zA-Z0-9_][a-zA-Z0-9_.-]*", alias
+    ):
+        return dict(row, status="invalid SSH alias")
+    try:
+        (result,) = read_json(
+            "ssh",
+            "-oBatchMode=yes",
+            "-oStrictHostKeyChecking=yes",
+            "-oConnectTimeout=4",
+            "-oForwardAgent=no",
+            alias,
+            "~/.local/bin/ystack capacity --local --json",
+        )
+        keys = (
+            "cpuCount",
+            "cpuUsedPercent",
+            "memoryAvailableGb",
+            "memoryTotalGb",
+            "diskFreeGb",
+        )
+        if (
+            all(
+                type(result[k]) in (int, float) and 0 <= result[k] < math.inf
+                for k in keys
+            )
+            and result["cpuUsedPercent"] <= 100
+            and result["cpuCount"] > 0
+            and result["memoryAvailableGb"] <= result["memoryTotalGb"]
+        ):
+            return dict(row, **{k: result[k] for k in keys})
+    except (OSError, subprocess.SubprocessError, ValueError, TypeError, KeyError):
+        pass
+    return dict(row, status="SSH probe failed")
+
+
+def snapshot():
+    config = (
+        Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+        / "ystack/ssh.json"
+    )
+    aliases = json.loads(config.read_text()) if config.exists() else {}
+    if not isinstance(aliases, dict):
+        raise SystemExit(f"Expected an object in {config}")
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        here = pool.submit(local)
+        try:
+            links = read_json("t3", "environment", "list", "--json")
+            if not isinstance(links, list):
+                raise ValueError("Unexpected T3 response")
+            others = list(pool.map(lambda link: remote(link, aliases), links))
+        except (OSError, subprocess.SubprocessError, ValueError, TypeError, KeyError):
+            others = [
+                dict(
+                    label="T3 links", status="unknown: check t3 environment list --json"
+                )
+            ]
+        return [here.result(), *others]
+
+
+def display(rows):
+    for row in rows:
+        label = "".join(c for c in row["label"] if c.isprintable())
+        if "status" in row:
+            print(label + ": " + "".join(c for c in row["status"] if c.isprintable()))
+        else:
+            print(
+                f"{label}: CPU {100 - row['cpuUsedPercent']:.1f}% free ({row['cpuCount']} logical)"
+                f" | RAM {row['memoryAvailableGb']}/{row['memoryTotalGb']} GB available"
+                f" | disk {row['diskFreeGb']} GB free"
+            )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=["capacity"])
+    parser.add_argument("--json", action="store_true", help="print a JSON array")
+    parser.add_argument(
+        "--local", action="store_true", help="skip T3 discovery and SSH"
+    )
+    args = parser.parse_args()
+    try:
+        rows = [local()] if args.local else snapshot()
+    except (OSError, ValueError) as error:
+        sys.exit(f"Check ystack/ssh.json: {error}")
+    if args.json:
+        print(json.dumps(rows, allow_nan=False))
+    else:
+        display(rows)
