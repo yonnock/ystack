@@ -10,8 +10,8 @@ or the larger question they raise, which the user has not yet stated.
 
 ## Gather
 
-Read what the endeavor offers: the conversation, named files and links, and in a
-repository its docs, notes and recent history. Separate what was observed from
+Read what the endeavor offers, such as the conversation, named files and links,
+and in a repository its docs, notes and recent history. Separate what was observed from
 what is only believed. Ask one question only if the goal is still unclear.
 
 ## Connect
@@ -34,4 +34,4 @@ Write connected prose:
 
 If the pieces support no larger model, say that and name what is missing.
 
-Report insight; implement only when asked.
+Report insight. Implement only when asked.

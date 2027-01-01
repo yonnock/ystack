@@ -10,8 +10,8 @@ frame they are thinking in.
 
 ## Map the frame
 
-Read what the endeavor offers: the conversation, named files and links, and in a
-repository its docs, code and recent history. Note the goal, what the user already
+Read what the endeavor offers, such as the conversation, named files and links,
+and in a repository its docs, code and recent history. Note the goal, what the user already
 considered, and what they take for granted. Ask one question only if the goal is
 still unclear.
 
@@ -41,4 +41,4 @@ Give each finding a few sentences of plain prose that cover
   and what you **infer**.
 - The cheapest way to settle it, if it is still open.
 
-Report insight; implement only when asked.
+Report insight. Implement only when asked.
