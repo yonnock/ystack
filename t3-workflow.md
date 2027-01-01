@@ -85,9 +85,10 @@ Stay in this thread. If a topic needs its own, ask first.
 - For localhost checks and screenshots, run `agent-browser` on the app host.
   Reuse installed Chrome or Chromium. Use the T3 browser only on request.
   Reserve Playwright for repository tests and existing scripts.
-- Before large parallel jobs, check load across worktrees. If this machine
-  is busy, use an idle, authorized worker for independent checks in an isolated
-  checkout. Transfer only reviewed inputs, never credentials or local env files.
+- Use the `capacity` skill before starting a thread, delegating work or running
+  heavy parallel jobs. Check once per batch, even for one task. Use isolated
+  checkouts on authorized workers. Transfer only reviewed inputs, never
+  credentials or local env files.
 - Keep desktop actions on the desktop host. Delegate there to Codex if needed. Save finished videos to its Desktop by default.
   Run device checks on the host with the selected device.
 - For iOS and Android, prefer `agent-device`. In T3, use the command from

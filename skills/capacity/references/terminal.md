@@ -1,0 +1,51 @@
+# Terminal setup and recovery
+
+T3 agents can use the skill directly. The optional terminal command uses
+[uv](https://docs.astral.sh/uv/) and psutil on macOS and Linux. It does not
+read T3 credentials. The first run downloads psutil into uv's cache.
+
+After installing the skill, run this on each host. Adjust the skill path for
+your agent. The link follows skill updates. Do not replace an unrelated command.
+
+```sh
+mkdir -p ~/.local/bin
+ln -s ~/.agents/skills/capacity/scripts/ystack ~/.local/bin/ystack
+ystack capacity                 # local and linked hosts
+ystack capacity --json          # array, one row per host
+ystack capacity --local         # no T3 or SSH needed
+```
+
+Include ~/.local/bin in PATH. If the installer stripped executable bits,
+use `uv run --script ~/.agents/skills/capacity/scripts/ystack capacity`.
+
+## Add a machine
+
+Link it in T3. The next check discovers it automatically. T3 tools expose
+metrics; the terminal's `t3 environment list --json` exposes only link status.
+For direct terminal measurements, map each trusted environment ID to an existing
+SSH alias in `$XDG_CONFIG_HOME/ystack/ssh.json` (default ~/.config/ystack/ssh.json)
+on the calling host. Example:
+
+```json
+{"environment-id-from-t3": "build-worker"}
+```
+
+Only configured aliases are contacted, never a label supplied by a peer.
+SSH runs the installed command with `--local --json` in parallel, without
+forwarding an agent or prompting. No recursive discovery. Verify the mapping
+when a host changes. Remove the entry to stop probing it.
+
+## Interpret and troubleshoot
+
+- The CLI samples CPU for half a second, uses OS-available RAM and reports
+  the home filesystem in decimal GB. Its JSON reports CPU **used** percent;
+  the text shows free percent. Unlike T3 it does not measure pressure or
+  adjust for T3 resource limits. Values can differ between samples.
+- A row with `status` has no measurement. A successful exit can include such
+  rows. If discovery fails, run `t3 environment list --json` and check T3 is
+  running. For missing T3 `machine` fields, check both server versions.
+- For SSH failures, test `ssh -o BatchMode=yes build-worker '~/.local/bin/ystack capacity --local --json'`.
+  Check the existing host key, noninteractive PATH, uv and skill installation.
+  A timeout affects that row only. Use the T3 tools if SSH isn't available.
+- For invalid configuration, fix the JSON object. To remove the CLI, unlink
+  only the symlink you created and remove your alias entries. No service runs.
