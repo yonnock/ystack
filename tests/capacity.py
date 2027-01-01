@@ -100,7 +100,8 @@ with (
     assert probe["cache_dir"]() is None
 
 with patch("subprocess.check_output", return_value=json.dumps([sample])) as run:
-    remote(link, config, Path("/short"))
+    remote(link, config, Path("/short path"))
+    assert run.call_args.args[0][-4:-2] == ("-S", "/short path/%C")
     assert "-oControlPersist=60" in run.call_args.args[0]
     remote(link, config, Path("/too-long" * 10))
     assert "-oControlMaster=auto" not in run.call_args.args[0]
@@ -111,3 +112,7 @@ end = [cpu(idle=0, user=1), cpu(idle=0.5, user=0.5)]
 with patch("psutil.cpu_times", side_effect=[start, end]), patch("time.sleep") as pause:
     assert probe["local"]()["cpuUsedPercent"] == 75
     pause.assert_called_once_with(0.25)
+
+with patch("subprocess.check_output", return_value=json.dumps([sample])) as run:
+    remote(link, config, Path("/cache/%h"))
+    assert "-S" not in run.call_args.args[0]

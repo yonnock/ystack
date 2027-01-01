@@ -123,12 +123,19 @@ def remote(link, aliases, cache=None):
     ):
         return dict(row, status="invalid SSH alias")
     multiplex = []
-    if cache and len(os.fsencode(cache)) < 40:
+    if (
+        cache
+        and cache.is_absolute()
+        and len(os.fsencode(cache)) < 40
+        and "%" not in str(cache)
+        and "${" not in str(cache)
+    ):
         # Keep the expanded socket name plus OpenSSH's random suffix under 104 bytes.
         multiplex = [
             "-oControlMaster=auto",
             "-oControlPersist=60",
-            f"-oControlPath={cache}/%C",
+            "-S",
+            str(cache / "%C"),
         ]
     try:
         (result,) = read_json(
