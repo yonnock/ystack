@@ -108,6 +108,10 @@ Stay in this thread. If a topic needs its own, ask first.
   Without a parent, tell me who owns that work and leave it there.
 - Relay decisions and holds from above to the children they affect.
 - If I write to you directly, follow me and tell your parent in one line.
+- This is not a group chat. Bundle messages by recipient.
+  Skip acknowledgements, duplicate reports and routine progress updates.
+  Keep measurements and intermediate findings in the working thread.
+  Send anything that changes another thread's next action or decision.
 - **Pass on** the goal, source, scope, my exact words, latest decisions, holds
   and acceptance criteria. If several workers hit the same failure, have one fix it.
 
