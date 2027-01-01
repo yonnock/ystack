@@ -4,7 +4,7 @@ description: >-
   Use when a UI change affects motion, timing or user interaction, such as how
   the UI responds to taps, swipes or typing, or how a sheet, dialog, toast or
   loading state appears or closes. Also use to review an existing screen
-  recording or make a human-paced demo. Check for flashes, jumps, delayed
+  recording or make a demo or prototype video. Check for flashes, jumps, delayed
   feedback and interactions that break under fast input. Skip static edits.
 ---
 
@@ -76,6 +76,16 @@ agent-browser --session "$SESSION" record start "$OUT/raw.mp4" --fps 60 &&
 - For a separate demonstration add `--cursor` to record start. Leave it off
   for analysis: pointer motion can hide small changes. Preserve raw timing.
   Close only sessions you created, including on failure.
+
+## Present
+
+A video made to show someone looks like the **real device**.
+
+- **Built feature:** record it in the app on a simulator, emulator or device.
+- **Prototype:** place it at real size in the manufacturer's official frame,
+  with the status bar. Leave the frame unchanged and follow its license. If no
+  official frame exists, show only the screen; never draw a device yourself.
+- Say next to the video whether it is a recording or a prototype.
 
 ## Scan
 
