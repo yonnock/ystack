@@ -1,12 +1,12 @@
 ---
 name: extrapolate-knowledge
-description: Extrapolate from what the user already knows in their current endeavor to principles, transferable patterns, predictions, and next moves. Use when the user says "extrapolate", "what follows from this", "what does this imply", "where does this lead", "connect the dots", or wants to turn scattered findings, lessons, or results into deeper insight.
+description: Step back to the big picture and synthesize the larger model or question behind what the user knows, and what follows from it. Use when the user says "extrapolate", "zoom out", "Vogelperspektive", "what follows from this", "what does this imply", "where does this lead", "connect the dots", or wants to turn scattered findings, lessons, or results into deeper insight.
 ---
 
 # Extrapolate Knowledge
 
-Synthesize the **big picture**: the larger model that the pieces belong to, or the
-larger question they raise, which the user has not yet stated.
+Synthesize the **big picture**. Find the larger model that the pieces belong to,
+or the larger question they raise, which the user has not yet stated.
 
 ## Gather
 
@@ -28,9 +28,9 @@ Write connected prose:
 1. Lead with the larger model or question, in a few sentences.
 2. Ground it in the observations, and show how they connect. Mark inference as
    inference.
-3. Say what would disprove it: the observation to look for, or the cheapest test.
-4. Say what follows: implications, decisions that look different now, and new
-   possibilities.
+3. Name the observation or the cheapest test that would disprove it.
+4. Say what follows, including implications, decisions that look different now
+   and new possibilities.
 
 If the pieces support no larger model, say that and name what is missing.
 

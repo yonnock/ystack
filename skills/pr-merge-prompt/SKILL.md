@@ -20,7 +20,7 @@ Done: each input identifies a repository, PR and target branch, or an explicitly
 
 ## 2. Gather creation context and current evidence
 
-Use the repository's preferred GitHub access method, normally `gh` with the available `gh-cli` skill. Batch independent reads and paginate complete file, comment, review, and dependency collections. A truncated response is not a complete inventory.
+Use the repository's preferred GitHub access method, normally `gh`. Batch independent reads and paginate complete file, comment, review, and dependency collections. A truncated response is not a complete inventory.
 
 For each PR collect:
 

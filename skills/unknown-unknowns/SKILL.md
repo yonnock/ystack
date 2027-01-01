@@ -1,6 +1,6 @@
 ---
 name: unknown-unknowns
-description: Surface the unknown unknowns in the user's current endeavor, meaning risks, constraints, domain knowledge, and questions they have not thought to ask. Use when the user says "unknown unknowns", "what am I missing", "blind spots", "what don't I know", or starts something unfamiliar (new domain, stack, market, legal area, migration, launch).
+description: Find surprising blind spots outside the user's frame that would change a decision, backed by evidence. Use when the user says "unknown unknowns", "what am I missing", "blind spots", "what don't I know", or starts something unfamiliar (new domain, stack, market, legal area, migration, launch).
 ---
 
 # Unknown Unknowns
@@ -32,9 +32,9 @@ fail that test.
 ## Report
 
 Report only what passed, most consequential first. Finding nothing is a valid
-result: say so, and say where you looked.
+result. Say so and name where you looked.
 
-For each finding, in a few sentences of plain prose:
+Give each finding a few sentences of plain prose that cover
 
 - The surprise, and the decision it changes.
 - The evidence, counterexample or dependency behind it. Say what is **verified**
