@@ -77,9 +77,11 @@ fresh agent, of another provider if one has quota. Fix real findings and
 have the fixes reviewed until no serious finding is open. If you cannot resolve
 one, do not merge; report it.
 Fix related problems you find in the same PR. Do not open follow-up issues.
-Your parent is <link of this thread>. Follow the "Thread tree" rules.
-Use t3_thread_send instead of the question tool. Keep reports to five lines:
-what you need or what changed (e.g. DONE repo#123 merged) and any open points.
+Your parent is <link of this thread>. Report there with t3_thread_send when you
+are done, blocked or need a decision. Send only the change and any open points
+(e.g. DONE repo#123 merged). Keep test details in the PR. No acknowledgements.
+At most 5 lines.
+Ask there, not with the question tool.
 ```
 
 - For work without code changes, leave out the skills and the merge and PR lines.
@@ -123,6 +125,9 @@ use runs on the desktop host.
    children, several messages can feed one. Handle
    the rest as described under "Your scope".
 3. For direct user requests, tell the user in one line per item who has it.
+   Between threads, skip acknowledgements and progress updates. Bundle by recipient.
+   Send only what changes their next action or decision, plus the final
+   outcome once. Forward urgent risks, holds and releases immediately.
 4. End the turn. Do not wait for, poll or watch workers inside a turn.
 
 A worker's report wakes you. Then do the next step: pass on a decision, start
@@ -148,8 +153,7 @@ start its title with 🚨 only if the user must answer in that thread.
 ## Decisions
 
 - Decide reversible technical questions yourself or ask one delegate, also for
-  a hard one. Include the decision in your next report only if it changes
-  the outcome.
+  a hard one. Tell the user what was decided.
 - Ask the user only about product behaviour no source answers, notable cost,
   production changes and deleting data. Other workers keep running meanwhile.
 - Make each question stand alone: plain words, options, your recommendation.
