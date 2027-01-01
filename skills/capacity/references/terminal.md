@@ -12,6 +12,7 @@ mkdir -p ~/.local/bin
 ln -s ~/.agents/skills/capacity/scripts/ystack ~/.local/bin/ystack
 ystack capacity                 # local and linked hosts
 ystack capacity --json          # array, one row per host
+ystack capacity --refresh       # rediscover links immediately
 ystack capacity --local         # no T3 or SSH needed
 ```
 
@@ -37,9 +38,22 @@ SSH runs the installed command with `--local --json` in parallel, without
 forwarding an agent or prompting. No recursive discovery. Verify the mapping
 when a host changes. Remove the entry to stop probing it.
 
+## Repeated checks
+
+Only T3 link IDs, names and reachability are cached for 60 seconds per T3
+profile. Run `ystack capacity --refresh` after linking or unlinking a machine
+or changing its availability. The SSH alias file is read on every call.
+CPU, RAM and disk readings are always live.
+
+The CLI reuses its own SSH connections for up to 60 seconds of inactivity.
+No SSH configuration changes are needed. Both shortcuts require a private
+`$XDG_CACHE_HOME/ystack` directory (default `~/.cache/ystack`, mode 0700).
+A long socket path disables SSH reuse. If the cache is unavailable the CLI
+still works, but discovery runs every time.
+
 ## Interpret and troubleshoot
 
-- The CLI samples CPU for one second, uses OS-available RAM and reports
+- The CLI samples each logical CPU for 250 ms, uses OS-available RAM and reports
   the home filesystem in decimal GB. Its JSON reports CPU **used** percent;
   the text shows free percent. Unlike T3 it does not measure pressure or
   adjust for T3 resource limits. Prefer T3 readings when available.
@@ -50,4 +64,4 @@ when a host changes. Remove the entry to stop probing it.
   Check the existing host key, noninteractive PATH, uv and skill installation.
   A timeout affects that row only. Use the T3 tools if SSH isn't available.
 - For invalid configuration, fix the JSON object. To remove the CLI, unlink
-  only the symlink you created and remove your alias entries. No service runs.
+  only the symlink you created and remove your alias entries. Idle SSH connections expire on their own.
