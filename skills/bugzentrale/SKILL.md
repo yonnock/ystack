@@ -28,24 +28,35 @@ check capacity and provider quotas. If someone picked up a bug in the
 meantime, skip it and tell the user. Match effort to the fix and the machine
 to the tests. Start independent fixes as room frees up.
 
-Replace the orchestrator's brief with one line:
+Set `notifyOnCompletion: true` on `t3_thread_launch` so you hear when the
+first run ends. Use the group's scheduled check to catch missed updates,
+later runs and unanswered questions. Check the PR itself before reporting
+a merge.
+
+## What goes in the worker's prompt?
+
+Before each round, get the current list of skills available to the worker on
+its machine, including project skills. If your session only shows the list
+from startup, check the installed skill directories for changes.
+
+Read the names and descriptions once per project and machine. For each issue,
+start with the skills the user, workflow and project require. Then ask which
+of the other skills would help this worker fix or verify this bug. Use each
+skill's own description to decide. Include new skills as soon as they fit.
+Stay within the permissions for this issue.
+
+Replace the orchestrator's brief with one line. For example:
 
 ```
 $full-send $implement <issue-url> $less-code $single-source-of-truth
 ```
 
+A button that eats the first tap gets `$motion-qa` too. A typo on the same
+button doesn't.
+
 - **Merge.** Use `$full-send` for straightforward fixes the user lets you
   merge. Use `$full-stop` for everything else, including big visible changes
   and open product decisions. Keep holds until the user lifts them.
-- **Skills.** Each round, read the skill descriptions for the worker's project
-  and machine. Apply the user's choices and current project and workflow rules.
-  Add each skill that fits the work once. A button that eats the first tap gets
-  `$motion-qa`. A typo on the same button gets the line above.
 - **Gaps.** Where `$implement` is missing, write `Implement`. If a required
   skill is missing, try another eligible machine. If the worker would still
   miss a requirement, hold that issue and say what's missing.
-
-Set `notifyOnCompletion: true` on `t3_thread_launch` so you hear when the
-first run ends. Use the group's scheduled check to catch missed updates,
-later runs and unanswered questions. Check the PR itself before reporting
-a merge.
