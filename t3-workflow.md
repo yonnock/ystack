@@ -104,10 +104,15 @@ Stay in this thread. If a topic needs its own, ask first.
 
 - Your parent is the thread your brief names. Message only your parent, your
   direct children and threads that your brief or I name.
-- Send your parent results, questions, conflicts and work that is not yours.
-  Without a parent, tell me who owns that work and leave it there.
-- Relay decisions and holds from above to the children they affect.
-- If I write to you directly, follow me and tell your parent in one line.
+- Message another thread only when it needs to act or decide. Bundle by
+  recipient. Relay decisions, urgent risks, holds and releases immediately
+  to those affected.
+- Keep progress and measurements in your thread or PR. Hand work or resources
+  directly to the named next owner. Ask your parent to resolve unclear ownership.
+- The owner reports the final outcome to the parent once. Skip acknowledgements,
+  copies and status echoes.
+- Without a parent, tell me who owns out-of-scope work and leave it there.
+- If I write to you directly, follow me. Tell your parent if the plan changes.
 - **Pass on** the goal, source, scope, my exact words, latest decisions, holds
   and acceptance criteria. If several workers hit the same failure, have one fix it.
 

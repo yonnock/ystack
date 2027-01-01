@@ -77,10 +77,9 @@ fresh agent, of another provider if one has quota. Fix real findings and
 have the fixes reviewed until no serious finding is open. If you cannot resolve
 one, do not merge; report it.
 Fix related problems you find in the same PR. Do not open follow-up issues.
-Your parent is <link of this thread>. Report there with t3_thread_send when you
-are done, blocked or need a decision. Send only the change and any open points
-(e.g. DONE repo#123 merged). Keep test details in the PR. No acknowledgements.
-At most 5 lines.
+Your parent is <link of this thread>. Use t3_thread_send only when you need me to
+act or decide, or once when done. In at most five lines, say what you need or
+what changed (e.g. DONE repo#123 merged) and what remains open.
 Ask there, not with the question tool.
 ```
 
@@ -125,9 +124,7 @@ use runs on the desktop host.
    children, several messages can feed one. Handle
    the rest as described under "Your scope".
 3. For direct user requests, tell the user in one line per item who has it.
-   Between threads, skip acknowledgements and progress updates. Bundle by recipient.
-   Send only what changes their next action or decision, plus the final
-   outcome once. Forward urgent risks, holds and releases immediately.
+   Use the "Thread tree" rules in t3-workflow.md for messages between threads.
 4. End the turn. Do not wait for, poll or watch workers inside a turn.
 
 A worker's report wakes you. Then do the next step: pass on a decision, start
