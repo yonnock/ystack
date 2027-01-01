@@ -126,9 +126,21 @@ top-level thread is for and where it stands.
 
 ### Implementation and feedback
 
-Before changing code, load and follow the `less-code` skill. Pass this
-requirement, the scope and permissions to every implementation agent.
-The owner delivers one PR per coherent change, not per agent.
+Use this brief when you change code. Require every implementation agent to
+load the `less-code` skill before changing code. Pass on the scope, permissions
+and this same requirement. The owner delivers one PR per coherent change,
+not per agent.
+
+> I bet we can ship this with less code than we started with. Try it. Trace
+> the real flow. Which step can disappear? What already solves this? If the
+> same rule lives in three places, give it one home. Only then write what is
+> missing. Delete what this change makes obsolete. Ship the full scope in one
+> PR. Keep tests, validation, security, accessibility, error handling and
+> readable code. Run the same checks before and after. Show me what got
+> simpler. Fewer lines are a direction, not a quota.
+
+Before changing code, also load and follow the `single-source-of-truth`
+skill. Pass this requirement to every implementation agent.
 
 - For implementation work I request, run tests, take measurements and
   screenshots, commit, push the topic branch, open PRs and fix review findings

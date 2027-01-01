@@ -14,15 +14,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check that the workflow points to the skill without copying it
+      - name: Check that the skill matches the workflow brief
         shell: python
         run: |
           from pathlib import Path
 
           workflow = Path("t3-workflow.md").read_text()
-          skill = Path("skills/less-code/SKILL.md").read_text().split("\n---\n", 1)[1].strip()
-          if "`less-code`" not in workflow or not skill:
-              raise SystemExit("Expected a workflow reference and a nonempty less-code skill.")
-          text = " ".join(line.lstrip("> ") for line in workflow.splitlines())
-          if " ".join(skill.split()) in " ".join(text.split()):
-              raise SystemExit("Keep the brief in the skill, not in the workflow.")
+          section = workflow.split("### Implementation and feedback\n", 1)[1]
+          brief = section.split("\n> ", 1)[1].split("\n\n", 1)[0].replace("\n> ", " ")
+          skill = Path("skills/less-code/SKILL.md").read_text().split("\n---\n", 1)[1]
+          if brief.split() != skill.split():
+              raise SystemExit("The less-code skill and workflow brief differ.")
