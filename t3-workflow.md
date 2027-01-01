@@ -156,9 +156,9 @@ instruction. The owner delivers one PR per coherent change, not per agent.
   `<repo secret scan> && git push --no-verify`. Never pipe the scan. A missing
   or failed scan blocks the push. Report deferred checks and verify them in CI
   on the final commit.
-- For frontend changes, use your judgment. Favor `motion-qa` on the highest-risk
-  interaction when a screenshot could miss a problem, such as a layout jump,
-  delayed feedback or a second tap mid-transition. Skip it for static edits.
+- Use `motion-qa` by default whenever a UI change affects motion, transitions,
+  timing or interaction feedback. Focus on the highest-risk interaction.
+  Skip purely static edits.
 - Measure the bottleneck before optimizing. Compare before and after under
   the same conditions. Report the numbers and the effect on users.
 
