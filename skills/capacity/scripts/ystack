@@ -80,7 +80,7 @@ def discover(cache, refresh):
         path = cache / ("links-" + sha256(profile.encode()).hexdigest()[:12] + ".json")
         if not refresh:
             try:
-                if 0 <= time.time() - path.stat().st_mtime < 60:
+                if 0 <= time.time() - path.stat().st_mtime < 15 * 60:
                     links = json.loads(path.read_text())
                     if isinstance(links, list):
                         return links
@@ -133,7 +133,7 @@ def remote(link, aliases, cache=None):
         # Keep the expanded socket name plus OpenSSH's random suffix under 104 bytes.
         multiplex = [
             "-oControlMaster=auto",
-            "-oControlPersist=60",
+            "-oControlPersist=10m",
             "-S",
             str(cache / "%C"),
         ]

@@ -84,7 +84,10 @@ with (
     assert discover(cache, False) == [link] and run.call_count == 1
     run.return_value = "[]"
     assert discover(cache, True) == [] and run.call_count == 2
-    old = time.time() - 61
+    recent = time.time() - 14 * 60
+    os.utime(path, (recent, recent))
+    assert discover(cache, False) == [] and run.call_count == 2
+    old = time.time() - 15 * 60 - 1
     os.utime(path, (old, old))
     run.return_value = json.dumps([link])
     assert discover(cache, False) == [link] and run.call_count == 3
@@ -102,7 +105,7 @@ with (
 with patch("subprocess.check_output", return_value=json.dumps([sample])) as run:
     remote(link, config, Path("/short path"))
     assert run.call_args.args[0][-4:-2] == ("-S", "/short path/%C")
-    assert "-oControlPersist=60" in run.call_args.args[0]
+    assert "-oControlPersist=10m" in run.call_args.args[0]
     remote(link, config, Path("/too-long" * 10))
     assert "-oControlMaster=auto" not in run.call_args.args[0]
 
