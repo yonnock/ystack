@@ -40,12 +40,12 @@ when a host changes. Remove the entry to stop probing it.
 
 ## Repeated checks
 
-Only T3 link IDs, names and reachability are cached for 60 seconds per T3
+Only T3 link IDs, names and reachability are cached for 15 minutes per T3
 profile. Run `ystack capacity --refresh` after linking or unlinking a machine
 or changing its availability. The SSH alias file is read on every call.
 CPU, RAM and disk readings are always live.
 
-The CLI reuses its own SSH connections for up to 60 seconds of inactivity.
+The CLI reuses its own SSH connections for up to 10 minutes of inactivity.
 No SSH configuration changes are needed. Both shortcuts require a private
 `$XDG_CACHE_HOME/ystack` directory (default `~/.cache/ystack`, mode 0700).
 A long socket path disables SSH reuse. If the cache is unavailable the CLI
