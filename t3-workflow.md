@@ -139,6 +139,9 @@ not per agent.
 > readable code. Run the same checks before and after. Show me what got
 > simpler. Fewer lines are a direction, not a quota.
 
+Before changing code, also load and follow the `single-source-of-truth`
+skill. Pass this requirement to every implementation agent.
+
 - For implementation work I request, run tests, take measurements and
   screenshots, commit, push the topic branch, open PRs and fix review findings
   without asking again. Split independent changes, never a coherent change
