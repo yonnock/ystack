@@ -62,6 +62,7 @@ internal names, private URLs or confidential examples.
 
 | Skill | What it does |
 | --- | --- |
+| `quality-bar` | Checks the first impression, the full experience and the work under the hood before handoff |
 | `less-code` | Finds steps to remove and code to reuse before implementing a change |
 | `single-source-of-truth` | Finds where each rule belongs so one change reaches all affected callers |
 | [`poteto-perf`](skills/poteto-perf/SKILL.md) | Applies [Lauren’s two prompts](https://x.com/poteto/status/2139142978375463208) to a known bottleneck or hot path |
