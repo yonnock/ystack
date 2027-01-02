@@ -54,24 +54,32 @@ Don't post it or create a draft in another service.
    about the same goal. Start with the priorities I named, not the biggest
    PR counts. Check for cross-cutting work hidden by feature titles: cleanup,
    performance, tooling, CI and operations. Keep only supported themes.
-   Count neither child threads nor repeated fixes as
-   extra accomplishments. Check the starting state against earlier evidence
-   and the end state against the last verified result in the window. Rank by
-   impact and sustained attention, not line count. Never infer hours from
-   activity. Keep a useful failed attempt if it changed the plan.
+   Count neither child threads nor repeated fixes as extra accomplishments.
+   Check the starting state against earlier evidence and the end state against
+   the last verified result in the window. Rank by impact and sustained
+   attention, not line count. Never infer hours from activity.
 
 ## Write for the meeting
 
-- In my language, offer a 30-second opener on the main change. That's the
-  only prose. The rest should fit a glance while talking.
-- Put the main project first and give it the most room. Use recognizable
-  group names where helpful, merging related groups under one heading.
-  Give each theme a few short bullets, one concrete talking point per line:
-  a new capability, a before → after measurement, a decision or a loose end.
-  Use my vocabulary. Distinguish my work from the team's.
-- Weave small wins and useful failed experiments into their themes. Don't
-  invent a discussion question or end every section with a status report.
-- Put a compact **previous → current → difference** table after the themes.
-  Keep proof links, scope and material gaps in private notes. If my examples
-  cross the cutoff, label the later work separately or show a second period
-  with its own comparison. Never silently mix weeks.
+Write in my language. Give a 30-second opener, then two sets of speaking
+bullets with matching topics in the same order. Lead with my main project.
+Keep each section usable on its own, one point per line.
+
+1. **For the whole team.** Use everyday words. Who can do what now? What
+   used to be hard? Prefer a concrete example and a rounded number over
+   jargon. “In our test, saving a draft took one second instead of four,
+   75% less waiting.” Say if it's only tested or not yet live.
+2. **For technical follow-ups.** Use recognizable thread group names. Explain
+   what changed and why, exact before → after values, test conditions,
+   trade-offs and remaining limits. Include a discarded approach if it
+   explains a decision. Distinguish my work from the team's.
+
+Use the same evidence in both versions. For comparable timings, calculate
+percent less time as (before − after) / before × 100 before rounding.
+Prefer end-to-end measurements. A faster query, smaller download or shorter
+build is not a faster app. Never average unrelated gains or invent a number
+when only a qualitative change is known.
+
+Close with one compact **previous → current → difference** table. Keep proof
+links, scope and material gaps in private notes. If examples cross the cutoff,
+label later work separately. Don't invent a discussion question.
