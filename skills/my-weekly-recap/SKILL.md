@@ -1,9 +1,10 @@
 ---
-name: weekly
-description: Prepare my personal weekly update for a team meeting. Compare two weeks of PRs and deployments, trace progress across threads and shared work, and surface overlooked wins. Use for “my weekly”, “was habe ich letzte Woche gemacht?” or similar requests, not a team changelog.
+name: my-weekly-recap
+description: Prepare my personal weekly update from GitHub activity, deployments, agent threads and team conversations. Group work by meaningful outcomes, compare two weeks of output, and provide both plain-language talking points and technical details.
+disable-model-invocation: true
 ---
 
-# Weekly
+# My Weekly Recap
 
 Give me cues to speak from, not a script. Answer “Where did my
 attention go, what changed, and what is still open?” Keep it in the conversation.
