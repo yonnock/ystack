@@ -26,6 +26,7 @@
 | [`nh-overhaul`](skills/nh-overhaul/SKILL.md) | Prepares a large change in three stages, each one HTML page: a verified report from parallel analyses, a deck of decision cards, and a plan of work packages for approval |
 | [`creating-team-skills`](skills/creating-team-skills/SKILL.md) | Turns a non-obvious solution into a reusable skill for the team |
 | [`gitguardian`](skills/gitguardian/SKILL.md) | Checks GitGuardian results on a pull request and investigates secret alerts |
+| [`update-servers`](skills/update-servers/SKILL.md) | On request, updates managed servers one at a time and asks before changing production |
 | [`pr-screenshots`](skills/pr-screenshots/SKILL.md) | Uploads screenshots to a GitHub pull request or issue as native attachments (in German) |
 
 ### Performance prompts from X
