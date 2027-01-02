@@ -5,7 +5,7 @@ description: Prepare my personal weekly update for a team meeting. Compare two w
 
 # Weekly
 
-Write a short first-person briefing I can read aloud. Answer “Where did my
+Give me cues to speak from, not a script. Answer “Where did my
 attention go, what changed, and what is still open?” Keep it in the conversation.
 Don't post it or create a draft in another service.
 
@@ -43,13 +43,18 @@ Don't post it or create a draft in another service.
 3. **Follow the work, including dead ends.** Start with titles and timestamps,
    not thousands of commits. Check T3 Code threads (including settled and
    archived work), swarm parents and representative children, or equivalent
-   work logs. Read the initial problem, turning points and final evidence.
+   work logs. Inventory thread group names first. Use them as candidate
+   themes, then check the initial problem, turning points and final evidence.
+   A group marked complete may still have an unreleased feature.
    Check my Slack posts or team updates for demos, decisions and feedback.
    Look inside threads spanning the cutoff; later results don't belong to
    this week. When there is a lot to read, split by source or project and
    request dated evidence and coverage gaps from each worker.
 4. **Group by outcome.** Join PRs, direct commits, discussions and experiments
-   about the same goal. Count neither child threads nor repeated fixes as
+   about the same goal. Start with the priorities I named, not the biggest
+   PR counts. Check for cross-cutting work hidden by feature titles: cleanup,
+   performance, tooling, CI and operations. Keep only supported themes.
+   Count neither child threads nor repeated fixes as
    extra accomplishments. Check the starting state against earlier evidence
    and the end state against the last verified result in the window. Rank by
    impact and sustained attention, not line count. Never infer hours from
@@ -57,14 +62,16 @@ Don't post it or create a draft in another service.
 
 ## Write for the meeting
 
-- Open with the point I'd make in 30 seconds, in my language. Don't lead with
-  throughput. Put the two or three most important changes in plain words.
-- Show a compact **previous → last → difference** table for opened PRs,
-  merged PRs and verified deployments. Explain unusual spikes when supported.
-- Give each major theme a short **before → what I tried → where it stands**
-  story. Say who benefits. Distinguish my contribution from the team's.
-- Pick one or two **easy-to-miss wins** with a specific example or measured
-  difference. End with a real open question or next step if one emerged.
-- Keep proof links and material source gaps in short private speaker notes,
-  separate from the spoken text. No ticket dump. If a source is unavailable,
-  use the others and say what remains unknown.
+- In my language, offer a 30-second opener on the main change. That's the
+  only prose. The rest should fit a glance while talking.
+- Put the main project first and give it the most room. Use recognizable
+  group names where helpful, merging related groups under one heading.
+  Give each theme a few short bullets, one concrete talking point per line:
+  a new capability, a before → after measurement, a decision or a loose end.
+  Use my vocabulary. Distinguish my work from the team's.
+- Weave small wins and useful failed experiments into their themes. Don't
+  invent a discussion question or end every section with a status report.
+- Put a compact **previous → current → difference** table after the themes.
+  Keep proof links, scope and material gaps in private notes. If my examples
+  cross the cutoff, label the later work separately or show a second period
+  with its own comparison. Never silently mix weeks.
