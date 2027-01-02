@@ -64,6 +64,7 @@ internal names, private URLs or confidential examples.
 | --- | --- |
 | `less-code` | Finds steps to remove and code to reuse before implementing a change |
 | `single-source-of-truth` | Finds where each rule belongs so one change reaches all affected callers |
+| [`poteto-perf`](skills/poteto-perf/SKILL.md) | Applies [Lauren’s two prompts](https://x.com/poteto/status/2139142978375463208) to a known bottleneck or hot path |
 | `test-audit` | Finds and removes low-value, duplicative or implementation-coupled tests |
 | `pr-merge-prompt` | Turns a list of pull requests into a prompt for a sequential review and merge loop |
 | `hill-climb-prompt-maker` | Writes optimization-loop prompts with baselines, verifiers and stopping rules |
@@ -71,6 +72,20 @@ internal names, private URLs or confidential examples.
 | `creating-team-skills` | Turns a non-obvious solution into a reusable skill for the team |
 | `gitguardian` | Checks GitGuardian results on a pull request and investigates secret alerts |
 | `pr-screenshots` | Uploads screenshots to a GitHub pull request or issue as native attachments (in German) |
+
+### Performance prompts from X
+
+Use [`poteto-perf`](skills/poteto-perf/SKILL.md) for a specific change.
+For a wider search, pick a starting point below. These are verbatim excerpts,
+not instructions to run every hunt.
+
+| When | Prompt | Source |
+| --- | --- | --- |
+| Finding a runtime bottleneck | “My friend looked at this app and said there's a 10x+ performance win hiding in the runtime. Find it.” | [Theo](https://x.com/theo/status/2136193758953976207) · [`theo-speed-up-app`](skills/theo-speed-up-app/SKILL.md) |
+| Testing a proposed win | “Test the bad conditions too: huge accounts, slow networks, old devices, a dropped connection.” | [Theo](https://x.com/theo/status/2136193758953976207) |
+| Waiting on tools | “How much time is spent waiting on things? What things can we speed up by 10x?” | [Theo](https://x.com/theo/status/2136193757372686745) · [`theo-speed-up-tool-calls`](skills/theo-speed-up-tool-calls/SKILL.md) |
+| Reducing compute | “How can we optimize our codebase and our workflows to use less compute?” | [Theo](https://x.com/theo/status/2136193755938222190) · [`theo-reduce-agent-cpu-and-ram`](skills/theo-reduce-agent-cpu-and-ram/SKILL.md) |
+| Minimal prompt | “make it faster” | [Peter Steinberger](https://x.com/steipete/status/1974026420276851141) |
 
 ### Theo prompts
 
