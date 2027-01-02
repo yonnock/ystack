@@ -1,17 +1,28 @@
 # ystack
 
-The agent skills I wrote and use every day. They work with Claude Code, Codex and
-any other agent that reads the [Agent Skills](https://agentskills.io) format.
+I use these [Agent Skills](https://agentskills.io) with Claude Code and Codex
+to plan changes, review code and test what users see.
 
 ## Install
 
-```console
-npx skills add yonnock/ystack --global --skill '*'
+Start with one skill. For example, install
+[unknown-unknowns](skills/unknown-unknowns/SKILL.md) for all your projects:
+
+```sh
+npx skills add yonnock/ystack --global --skill unknown-unknowns
 ```
 
-Pick single skills with `--skill unknown-unknowns test-audit`, or list them first
-with `npx skills add yonnock/ystack --list`. Update later with
-`npx skills update --global`.
+Open your agent in a project and try: **“Use unknown-unknowns to find what
+I might be missing before I publish this package.”**
+
+| If you want to… | Run |
+| --- | --- |
+| See what is available | `npx skills add yonnock/ystack --list` |
+| Install all [ystack skills](#skills) | `npx skills add yonnock/ystack --global --skill '*'` |
+| Update global skills | `npx skills update --global` |
+
+The [full installer](#the-rest-of-my-stack) also adds third-party skills.
+The [agent workflow](#agent-workflow) is optional and applied separately.
 
 ## Agent workflow
 
@@ -54,25 +65,25 @@ internal names, private URLs or confidential examples.
 
 | Skill | What it does |
 | --- | --- |
-| `unknown-unknowns` | Finds surprising blind spots that would change a decision, with evidence |
-| `extrapolate-knowledge` | Connects what you know into a larger model, what could disprove it and what follows |
-| `double-check-fact-check` | Verifies claims against primary sources and empirical checks |
+| [`unknown-unknowns`](skills/unknown-unknowns/SKILL.md) | Finds surprising blind spots that would change a decision, with evidence |
+| [`extrapolate-knowledge`](skills/extrapolate-knowledge/SKILL.md) | Connects what you know into a larger model, what could disprove it and what follows |
+| [`double-check-fact-check`](skills/double-check-fact-check/SKILL.md) | Verifies claims against primary sources and empirical checks |
 
 ### Engineering
 
 | Skill | What it does |
 | --- | --- |
-| `quality-bar` | Checks the first impression, the full experience and the work under the hood before handoff |
-| `less-code` | Finds steps to remove and code to reuse before implementing a change |
-| `single-source-of-truth` | Finds where each rule belongs so one change reaches all affected callers |
+| [`quality-bar`](skills/quality-bar/SKILL.md) | Checks the first impression, the full experience and the work under the hood before handoff |
+| [`less-code`](skills/less-code/SKILL.md) | Finds steps to remove and code to reuse before implementing a change |
+| [`single-source-of-truth`](skills/single-source-of-truth/SKILL.md) | Finds where each rule belongs so one change reaches all affected callers |
 | [`poteto-perf`](skills/poteto-perf/SKILL.md) | Applies [Lauren’s two prompts](https://x.com/poteto/status/2139142978375463208) to a known bottleneck or hot path |
-| `test-audit` | Finds and removes low-value, duplicative or implementation-coupled tests |
-| `pr-merge-prompt` | Turns a list of pull requests into a prompt for a sequential review and merge loop |
-| `hill-climb-prompt-maker` | Writes optimization-loop prompts with baselines, verifiers and stopping rules |
-| `nh-overhaul` | Prepares a large change in three stages, each one HTML page: a verified report from parallel analyses, a deck of decision cards, and a plan of work packages for approval |
-| `creating-team-skills` | Turns a non-obvious solution into a reusable skill for the team |
-| `gitguardian` | Checks GitGuardian results on a pull request and investigates secret alerts |
-| `pr-screenshots` | Uploads screenshots to a GitHub pull request or issue as native attachments (in German) |
+| [`test-audit`](skills/test-audit/SKILL.md) | Finds and removes low-value, duplicative or implementation-coupled tests |
+| [`pr-merge-prompt`](skills/pr-merge-prompt/SKILL.md) | Turns a list of pull requests into a prompt for a sequential review and merge loop |
+| [`hill-climb-prompt-maker`](skills/hill-climb-prompt-maker/SKILL.md) | Writes optimization-loop prompts with baselines, verifiers and stopping rules |
+| [`nh-overhaul`](skills/nh-overhaul/SKILL.md) | Prepares a large change in three stages, each one HTML page: a verified report from parallel analyses, a deck of decision cards, and a plan of work packages for approval |
+| [`creating-team-skills`](skills/creating-team-skills/SKILL.md) | Turns a non-obvious solution into a reusable skill for the team |
+| [`gitguardian`](skills/gitguardian/SKILL.md) | Checks GitGuardian results on a pull request and investigates secret alerts |
+| [`pr-screenshots`](skills/pr-screenshots/SKILL.md) | Uploads screenshots to a GitHub pull request or issue as native attachments (in German) |
 
 ### Performance prompts from X
 
@@ -102,14 +113,14 @@ while separate agents implement and measure each confirmed improvement.
 
 | Skill | What it does |
 | --- | --- |
-| `theo-speed-up-app` | Hunts for runtime wins under real and adverse conditions |
-| `theo-simplify-code` | Hunts for simpler ways to deliver the same behavior across whole features |
-| `theo-remove-ai-slop` | Hunts for generated clutter and checks whether each removal is safe |
-| `theo-trim-test-suite` | Hunts for redundant and flaky tests while protecting regression coverage |
-| `theo-reduce-agent-cpu-and-ram` | Hunts for CPU and memory bottlenecks in agent workflows |
-| `theo-speed-up-tool-calls` | Finds slow tool calls in session history and ranks potential time savings |
-| `theo-speed-up-ci` | Ranks CI improvements by runtime, cost and risk |
-| `theo-build-evals-from-failures` | Turns recurring agent failures into reproducible evaluations with Claude Code |
+| [`theo-speed-up-app`](skills/theo-speed-up-app/SKILL.md) | Hunts for runtime wins under real and adverse conditions |
+| [`theo-simplify-code`](skills/theo-simplify-code/SKILL.md) | Hunts for simpler ways to deliver the same behavior across whole features |
+| [`theo-remove-ai-slop`](skills/theo-remove-ai-slop/SKILL.md) | Hunts for generated clutter and checks whether each removal is safe |
+| [`theo-trim-test-suite`](skills/theo-trim-test-suite/SKILL.md) | Hunts for redundant and flaky tests while protecting regression coverage |
+| [`theo-reduce-agent-cpu-and-ram`](skills/theo-reduce-agent-cpu-and-ram/SKILL.md) | Hunts for CPU and memory bottlenecks in agent workflows |
+| [`theo-speed-up-tool-calls`](skills/theo-speed-up-tool-calls/SKILL.md) | Finds slow tool calls in session history and ranks potential time savings |
+| [`theo-speed-up-ci`](skills/theo-speed-up-ci/SKILL.md) | Ranks CI improvements by runtime, cost and risk |
+| [`theo-build-evals-from-failures`](skills/theo-build-evals-from-failures/SKILL.md) | Turns recurring agent failures into reproducible evaluations with Claude Code |
 
 ### Agent teams
 
@@ -119,33 +130,33 @@ These need [T3 Code](https://github.com/pingdotgg/t3code). `orchestrator` also u
 | Skill | What it does |
 | --- | --- |
 | [`capacity`](skills/capacity/SKILL.md) | Compare linked machines before spawning work. Includes terminal setup and troubleshooting for `ystack capacity`. |
-| `swarm` | Splits one task over several parallel agents, checks their results and writes one report |
-| `orchestrator` | Turns a thread into the orchestrator of a thread group, or the lead of several: it splits, routes and reports while other threads do the work |
+| [`swarm`](skills/swarm/SKILL.md) | Splits one task over several parallel agents, checks their results and writes one report |
+| [`orchestrator`](skills/orchestrator/SKILL.md) | Turns a thread into the orchestrator of a thread group, or the lead of several: it splits, routes and reports while other threads do the work |
 | [`bug-hq`](skills/bug-hq/SKILL.md) | Suggests bugs or starts an approved batch with one issue link and matching skills per worker. Uses `orchestrator` to run the group. |
-| `mega-orchestrator` | Makes a thread your only contact for everything that runs: it collects questions from all thread groups, checks in at your interval and rings an alarm on your Mac in an emergency |
+| [`mega-orchestrator`](skills/mega-orchestrator/SKILL.md) | Makes a thread your only contact for everything that runs: it collects questions from all thread groups, checks in at your interval and rings an alarm on your Mac in an emergency |
 
 ### Frontend
 
 | Skill | What it does |
 | --- | --- |
-| `mobbin-research` | Uses Ardia to compare real apps, sites, flows and motion on Mobbin before making design decisions |
-| `motion-qa` | Replays UI workflows with seeded pacing and isolates short transitions in timestamped filmstrips |
-| `responsive-screenshots` | Screenshots every view at six device sizes and reports horizontal overflow |
-| `ui-before-after-generic` | Captures verified before/after screenshot pairs of a UI change |
-| `optimizing-form-accessibility` | Improves keyboard navigation and focus handling in forms |
-| `canvas-animation` | Builds interactive canvas animations for React and Next.js sites |
+| [`mobbin-research`](skills/mobbin-research/SKILL.md) | Uses Ardia to compare real apps, sites, flows and motion on Mobbin before making design decisions |
+| [`motion-qa`](skills/motion-qa/SKILL.md) | Replays UI workflows with seeded pacing and isolates short transitions in timestamped filmstrips |
+| [`responsive-screenshots`](skills/responsive-screenshots/SKILL.md) | Screenshots every view at six device sizes and reports horizontal overflow |
+| [`ui-before-after-generic`](skills/ui-before-after-generic/SKILL.md) | Captures verified before/after screenshot pairs of a UI change |
+| [`optimizing-form-accessibility`](skills/optimizing-form-accessibility/SKILL.md) | Improves keyboard navigation and focus handling in forms |
+| [`canvas-animation`](skills/canvas-animation/SKILL.md) | Builds interactive canvas animations for React and Next.js sites |
 
 ### Writing
 
 | Skill | What it does |
 | --- | --- |
-| `orwell-writing-rules` | Applies Orwell's rules to prose, docs, comments and commit messages |
+| [`orwell-writing-rules`](skills/orwell-writing-rules/SKILL.md) | Applies Orwell's rules to prose, docs, comments and commit messages |
 
 ### Productivity
 
 | Skill | What it does |
 | --- | --- |
-| `inbox-zero` | Triages every email inbox down to the open threads, filing the rest where your own folders show it belongs |
+| [`inbox-zero`](skills/inbox-zero/SKILL.md) | Triages every email inbox down to the open threads, filing the rest where your own folders show it belongs |
 
 ### macOS
 
@@ -153,12 +164,12 @@ These read local app data and need macOS.
 
 | Skill | What it does |
 | --- | --- |
-| `apple-mail-client` | Searches, reads, drafts and organizes mail in Apple Mail |
-| `imessage` | Searches and sends iMessages and SMS |
-| `whatsapp-search` | Searches the local WhatsApp message history |
-| `audio-transcriber` | Transcribes audio files and voice notes locally with Whisper |
-| `clipboard-copy` | Copies text to the system clipboard |
-| `disk-cleanup` | Frees disk space by trimming the Go build cache and the npm cache |
+| [`apple-mail-client`](skills/apple-mail-client/SKILL.md) | Searches, reads, drafts and organizes mail in Apple Mail |
+| [`imessage`](skills/imessage/SKILL.md) | Searches and sends iMessages and SMS |
+| [`whatsapp-search`](skills/whatsapp-search/SKILL.md) | Searches the local WhatsApp message history |
+| [`audio-transcriber`](skills/audio-transcriber/SKILL.md) | Transcribes audio files and voice notes locally with Whisper |
+| [`clipboard-copy`](skills/clipboard-copy/SKILL.md) | Copies text to the system clipboard |
+| [`disk-cleanup`](skills/disk-cleanup/SKILL.md) | Frees disk space by trimming the Go build cache and the npm cache |
 
 ## The rest of my stack
 
