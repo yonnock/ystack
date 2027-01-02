@@ -129,7 +129,8 @@ Pass it on to every implementation agent.
 - For iOS and Android, prefer `agent-device`. In T3, use the command from
   `device_open`. Give parallel tests separate devices and sessions. Prefer
   RocketSim for styled iOS captures and demos.
-- Stop only services and devices you started. In T3, close each simulator or
+- Clean up your own temporary resources without asking. Verify cleanup.
+  Stop only services and devices you started. In T3, close each simulator or
   emulator you opened with `device_close` and `shutdown: true`. Report any
   left running. Preserve existing sessions and user data.
 
