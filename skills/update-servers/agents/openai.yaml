@@ -1,0 +1,5 @@
+interface:
+  display_name: "Update Servers"
+  short_description: "Update servers one at a time with production approval"
+policy:
+  allow_implicit_invocation: false
