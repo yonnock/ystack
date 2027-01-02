@@ -171,7 +171,11 @@ skill. Pass this requirement to every implementation agent.
   timing or interaction feedback. Focus on the highest-risk interaction.
   Skip purely static edits.
 - Treat performance and resource efficiency as part of correctness in every
-  implementation. Check how work grows with data, usage and time.
+  implementation. Consider the full user journey and how resource consumption
+  scales with data, usage and time. Identify unnecessary work, anticipate
+  bottlenecks and verify meaningful performance risks with measurements. Prefer
+  simple, efficient solutions without sacrificing correctness, security or
+  maintainability.
 - When fixing slow code, changing a hot path or scaling a workload, load
   `poteto-perf` before editing. Pass this instruction to anyone doing that work.
 - Measure the bottleneck before optimizing. Compare before and after under
