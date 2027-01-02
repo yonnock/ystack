@@ -99,6 +99,7 @@ These need [T3 Code](https://github.com/pingdotgg/t3code). `orchestrator` also u
 
 | Skill | What it does |
 | --- | --- |
+| [`my-weekly-recap`](skills/my-weekly-recap/SKILL.md) | On request, compares two weeks of your work and prepares team talking points and technical notes |
 | [`inbox-zero`](skills/inbox-zero/SKILL.md) | Triages every email inbox down to the open threads, filing the rest where your own folders show it belongs |
 
 ### macOS

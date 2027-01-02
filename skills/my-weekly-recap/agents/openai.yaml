@@ -1,0 +1,5 @@
+interface:
+  display_name: "My Weekly Recap"
+  short_description: "Weekly talking points for the team and technical follow-ups"
+policy:
+  allow_implicit_invocation: false
