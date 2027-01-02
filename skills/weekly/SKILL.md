@@ -22,6 +22,10 @@ Don't post it or create a draft in another service.
   A personal tool I shared with the team belongs in the story, not the org
   totals. Require a concrete connection, not just common authorship. Don't
   sweep unrelated private projects or expose private links to the team.
+- In relevant projects, check the history of shared workflows, instructions
+  and templates, including direct commits. Describe how the team works
+  differently, separately from any tools introduced. If rules moved between
+  files or repos, distinguish when they changed from when they were published.
 
 ## Reconstruct the week
 
